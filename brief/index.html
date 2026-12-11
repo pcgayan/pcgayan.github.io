@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <title data-en="Your home energy brief – Ktronics AB" data-sv="Din energikoll för huset – Ktronics AB">Din energikoll för huset – Ktronics AB</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Gratis energikoll för husägare i Sverige: elva frågor om solceller, batteri, värmepump, elbil och elavtal ger husets energiprofil och nästa steg. 2–3 minuter, ingen registrering." />
+  <link rel="canonical" href="https://ktronics.se/brief/" />
+  <meta name="author" content="Ktronics AB">
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://ktronics.se/brief/" />
+  <meta property="og:title" content="Your home energy brief – Ktronics AB" />
+  <meta property="og:description" content="Six systems. One plan. Eleven short questions give your house&#39;s energy profile and the next step we recommend. Free, 2–3 minutes." />
+  <meta property="og:image" content="https://ktronics.se/brief/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --bg: #020617;
+      --text: #e5e7eb;
+      --card-bg: #020617;
+      --accent: #22c55e;
+      --border-subtle: #1f2937;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #0f172a 0, #020617 50%, #000 100%);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .page {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 8px 0 24px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-image {
+      height: 52px;
+      width: auto;
+      border-radius: 12px;
+      background: radial-gradient(circle at top, rgba(34,197,94,0.35), transparent 65%);
+      padding: 4px;
+      border: 1px solid rgba(148,163,184,0.2);
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.3rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .tagline {
+      font-size: 0.9rem;
+      color: #9ca3af;
+    }
+
+    .hero {
+      padding: 32px 0 28px;
+      display: grid;
+      grid-template-columns: minmax(0, 3.2fr) minmax(0, 2.2fr);
+      gap: 28px;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 3.2vw, 2.7rem);
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      color: #9ca3af;
+      margin-bottom: 16px;
+      max-width: 40rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.15);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 10px;
+      color: #a7f3d0;
+    }
+
+    .hero-subline {
+      font-size: 0.9rem;
+      color: #9ca3af;
+      margin-bottom: 16px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.1s, border-color 0.1s;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+      box-shadow: 0 14px 35px rgba(15, 118, 110, 0.55);
+    }
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 18px 45px rgba(15, 118, 110, 0.75);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: #e5e7eb;
+      border-color: #4b5563;
+    }
+    .btn-outline:hover {
+      background: #111827;
+      border-color: #6b7280;
+    }
+
+    .hero-footnote {
+      font-size: 0.8rem;
+      color: #6b7280;
+    }
+
+    .hero-card {
+      background: radial-gradient(circle at top left, rgba(34, 197, 94, 0.08), transparent 60%);
+      border-radius: 20px;
+      border: 1px solid var(--border-subtle);
+      padding: 18px 18px 16px;
+      font-size: 0.86rem;
+      color: #9ca3af;
+      box-shadow: 0 18px 45px rgba(15,23,42,0.9);
+    }
+
+    .hero-card h2 {
+      font-size: 1rem;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .pill {
+      font-size: 0.72rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid #1f2937;
+      background: rgba(15,23,42,0.9);
+      color: #9ca3af;
+    }
+
+    .section {
+      padding: 22px 0;
+      border-top: 1px solid #111827;
+      margin-top: 10px;
+    }
+
+    .section h2 {
+      font-size: 1.1rem;
+      margin-bottom: 12px;
+    }
+
+    .section-intro {
+      font-size: 0.9rem;
+      color: #9ca3af;
+      margin-bottom: 14px;
+      max-width: 40rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: linear-gradient(140deg, #020617, #020617);
+      border-radius: 16px;
+      padding: 14px 14px 16px;
+      border: 1px solid var(--border-subtle);
+      font-size: 0.9rem;
+    }
+
+    .card h3 {
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+    }
+
+    .muted {
+      color: #9ca3af;
+      font-size: 0.9rem;
+    }
+
+    .highlights {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .highlight-item {
+      font-size: 0.86rem;
+      color: #9ca3af;
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+
+    .highlight-bullet {
+      margin-top: 4px;
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    .contact-list {
+      list-style: none;
+      font-size: 0.9rem;
+    }
+    .contact-list li {
+      margin-bottom: 4px;
+    }
+
+    .email-cta {
+      margin-top: 24px;
+      padding: 28px;
+      background: linear-gradient(135deg, rgba(34, 197, 94, 0.15), rgba(15, 118, 110, 0.1));
+      border: 2px solid rgba(34, 197, 94, 0.4);
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 10px 40px rgba(15, 118, 110, 0.3);
+    }
+
+    .email-cta h2 {
+      font-size: 1.6rem;
+      margin-bottom: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--primary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .email-cta p {
+      color: #9ca3af;
+      margin-bottom: 18px;
+      font-size: 0.95rem;
+    }
+
+    footer {
+      border-top: 1px solid #111827;
+      margin-top: 24px;
+      padding-top: 14px;
+      font-size: 0.8rem;
+      color: #6b7280;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    @media (max-width: 840px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 720px) {
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+      }
+    }
+    </style>
+  <style>
+    body{min-height:100vh}
+    .dd{position:relative;display:inline-block}
+    .dd-menu{display:none;position:absolute;top:100%;left:0;z-index:20;min-width:19rem;padding:8px;background:#020617;border:1px solid var(--border-subtle);border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.6)}
+    .dd-menu a{display:block;padding:7px 10px;border-radius:8px;border-bottom:0!important;white-space:nowrap}
+    .dd-menu a:hover{background:#0f172a;text-decoration:none}
+    .dd:hover .dd-menu,.dd:focus-within .dd-menu{display:block}
+    @media (hover:none) and (min-width:701px){.dd-menu{display:none!important}}
+    .topnav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:6px;font-size:.9rem}
+    .topnav a{color:var(--text);text-decoration:none;border-bottom:1px solid transparent}
+    .topnav a:hover,.topnav a[aria-current=page]{border-bottom-color:var(--primary)}
+    .lang{display:inline-flex;gap:6px;margin-left:6px}
+    .lang button{font:inherit;font-size:.75rem;background:none;color:var(--muted,#94a3b8);border:1px solid var(--border-subtle);border-radius:999px;padding:2px 10px;cursor:pointer}
+    .lang button[aria-pressed="true"]{color:var(--text);border-color:var(--primary)}
+    .menu-btn{display:none;background:none;border:1px solid var(--border-subtle);border-radius:8px;padding:8px 10px;cursor:pointer;margin-top:6px}
+    .menu-btn span{display:block;width:22px;height:2px;margin:4px 0;background:var(--text)}
+    @media (max-width:700px){.menu-btn{display:inline-block}.topnav{display:none;flex-direction:column;gap:0;margin-top:8px}.topnav.open{display:flex}.topnav>a,.topnav>.dd>a{display:block;padding:10px 0;border-bottom:1px solid var(--border-subtle)}.dd{display:block}.dd-menu{display:block!important;position:static;border:0;box-shadow:none;background:none;padding:0 0 0 14px;min-width:0}.dd-menu a{white-space:normal}.lang{padding-top:12px;margin-left:0}}
+  </style>
+  <style>
+    #brief{max-width:720px;margin:0 auto;padding:28px 0 8px}
+    #brief h1{font-size:clamp(1.9rem,5vw,2.6rem);line-height:1.1;margin:4px 0 14px}
+    .toprow{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+    .toprow .badge{margin-bottom:0}
+    .lead{color:#cbd5e1;font-size:1.05rem;margin-bottom:12px}
+    .gets{margin:4px 0 22px 1.2rem;color:#cbd5e1}
+    .gets li{margin-bottom:6px}
+    .btn.big{font-size:1rem;padding:13px 30px}
+    .fine{font-size:.82rem;color:#6b7280;margin-top:12px}
+    .bar{height:6px;background:#111827;border-radius:999px;overflow:hidden;margin:6px 0 18px}
+    .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--primary),var(--accent));transition:width .2s}
+    .qcount{font-size:.75rem;color:#9ca3af;letter-spacing:.12em;text-transform:uppercase}
+    .qtitle{font-size:clamp(1.35rem,4vw,1.7rem);line-height:1.2;margin:2px 0 6px;outline:none}
+    .hint{color:#9ca3af;font-size:.9rem;margin-bottom:14px}
+    .opts{display:grid;gap:10px;margin-top:12px}
+    .opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:14px 16px;border-radius:14px;border:1px solid #1f2937;background:#0b1220;color:var(--text);font:inherit;font-size:1rem;cursor:pointer;transition:border-color .1s,background .1s}
+    .opt:hover{border-color:#334155}
+    .opt:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+    .opt .tick{width:20px;height:20px;flex:none;border-radius:50%;border:2px solid #475569;display:grid;place-items:center}
+    .opt.multi .tick{border-radius:6px}
+    .opt[aria-pressed="true"]{border-color:var(--accent);background:rgba(34,197,94,.09)}
+    .opt[aria-pressed="true"] .tick{border-color:var(--accent);background:var(--accent)}
+    .opt[aria-pressed="true"] .tick::after{content:"";width:8px;height:8px;border-radius:2px;background:#020617}
+    .navrow{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:20px}
+    .linkbtn{background:none;border:0;color:#9ca3af;font:inherit;font-size:.9rem;cursor:pointer;padding:8px 0}
+    .linkbtn:hover{color:var(--text);text-decoration:underline}
+    .res-card{border:1px solid var(--border-subtle);border-radius:18px;padding:18px 18px 16px;margin-bottom:16px;background:radial-gradient(circle at top left,rgba(34,197,94,.08),transparent 60%)}
+    .res-card h2{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:#a7f3d0;margin-bottom:8px}
+    .profile-name{font-size:clamp(1.6rem,5vw,2.2rem);font-weight:700;line-height:1.1;margin-bottom:8px}
+    .oneline{font-size:.95rem;color:#cbd5e1}
+    .apps{margin-top:10px;font-size:.92rem;color:#9ca3af}
+    .lever{padding:10px 0;border-top:1px solid #111827}
+    .lever:first-of-type{border-top:0;padding-top:2px}
+    .lever h3{font-size:1.02rem;margin-bottom:3px}
+    .lever p{font-size:.92rem;color:#9ca3af}
+    .next{border-color:rgba(34,197,94,.45)}
+    .next .step{font-size:1.25rem;font-weight:700;margin-bottom:6px}
+    .next p{color:#cbd5e1;font-size:.95rem}
+    .ref p{font-size:.92rem;color:#9ca3af}
+    .form{display:grid;gap:10px;margin-top:8px}
+    .form label{display:grid;gap:4px;font-size:.85rem;color:#9ca3af}
+    .form input,.form textarea{font:inherit;font-size:1rem;color:var(--text);background:#0b1220;border:1px solid #1f2937;border-radius:10px;padding:10px 12px}
+    .form input:focus,.form textarea:focus{outline:2px solid var(--primary);border-color:transparent}
+    .sendrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+    .copied{font-size:.85rem;color:#a7f3d0;align-self:center}
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="brand">
+        <img src="/assets/Ktronics.png" alt="Ktronics logo" class="logo-image" />
+        <div>
+          <div class="logo">Ktronics AB</div>
+          <div class="tagline" data-en="Electronics • Energy Systems • IT & Integration" data-sv="Elektronik • Energisystem • IT & integration">Elektronik • Energisystem • IT & integration</div>
+          <button class="menu-btn" type="button" aria-label="Meny" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button><nav class="topnav" id="nav" aria-label="Main"><a href="/" data-en="Home" data-sv="Hem">Hem</a><span class="dd"><a href="/services/" data-en="Services" data-sv="Tjänster">Tjänster</a><span class="dd-menu"><a href="/services/energy-battery-solutions/" data-en="Energy &amp; battery solutions" data-sv="Energi- och batterilösningar">Energi- och batterilösningar</a><a href="/services/power-electronics/" data-en="Power electronics &amp; systems engineering" data-sv="Kraftelektronik &amp; systemteknik">Kraftelektronik &amp; systemteknik</a><a href="/services/embedded-hardware/" data-en="Embedded &amp; hardware development" data-sv="Inbyggd &amp; hårdvaruutveckling">Inbyggd &amp; hårdvaruutveckling</a><a href="/services/software-cloud-integration/" data-en="Software, cloud &amp; integration" data-sv="Mjukvara, moln &amp; integration">Mjukvara, moln &amp; integration</a><a href="/services/it-consulting-operations/" data-en="IT consulting &amp; operations" data-sv="IT-konsulting &amp; drift">IT-konsulting &amp; drift</a><a href="/services/it-electronics-products/" data-en="IT &amp; electronics products" data-sv="IT- &amp; elektronikprodukter">IT- &amp; elektronikprodukter</a></span></span><a href="/brands/" data-en="Brands" data-sv="Varumärken">Varumärken</a><a href="/about/" data-en="About us" data-sv="Om oss">Om oss</a><a href="/contact/" data-en="Contact us" data-sv="Kontakt">Kontakt</a><span class="lang" role="group" aria-label="Language"><button type="button" id="b-en" aria-pressed="false">EN</button><button type="button" id="b-sv" aria-pressed="true">SV</button></span></nav>
+        </div>
+      </div>
+      <div class="tagline" data-en="Katrineholm, Sweden<br /> Org.nr: 559469-3508" data-sv="Katrineholm, Sverige<br /> Org.nr: 559469-3508">Katrineholm, Sverige<br /> Org.nr: 559469-3508</div>
+    </header>
+
+    <main id="brief">
+      <section class="intro" id="intro">
+        <div class="toprow"><div class="badge" data-en="Free · 2–3 minutes" data-sv="Gratis · 2–3 minuter">Gratis · 2–3 minuter</div><button type="button" class="linkbtn" id="lang-alt" data-en="På svenska" data-sv="In English">In English</button></div>
+        <h1 data-en="Your home energy brief" data-sv="Din energikoll för huset">Din energikoll för huset</h1>
+        <p class="lead" data-en="Solar panels, a battery, a heat pump, a car charger and an electricity contract. Often one app for each, and none of them knows what the others are doing." data-sv="Solceller, batteri, värmepump, laddbox och elavtal. Ofta en app för varje, och ingen av dem vet vad de andra gör.">Solceller, batteri, värmepump, laddbox och elavtal. Ofta en app för varje, och ingen av dem vet vad de andra gör.</p>
+        <p class="lead" data-en="Answer eleven short questions. You get:" data-sv="Svara på elva korta frågor. Du får:">Svara på elva korta frågor. Du får:</p>
+        <ol class="gets">
+          <li data-en="<strong>Your energy profile:</strong> what kind of energy house you have." data-sv="<strong>Din energiprofil:</strong> vilken sorts energihus du har."><strong>Din energiprofil:</strong> vilken sorts energihus du har.</li>
+          <li data-en="<strong>Where your money goes:</strong> up to three things worth changing." data-sv="<strong>Vart pengarna tar vägen:</strong> upp till tre saker som är värda att ändra."><strong>Vart pengarna tar vägen:</strong> upp till tre saker som är värda att ändra.</li>
+          <li data-en="<strong>Your next step:</strong> the one decision we would make first." data-sv="<strong>Ditt nästa steg:</strong> det beslut vi skulle ta först."><strong>Ditt nästa steg:</strong> det beslut vi skulle ta först.</li>
+        </ol>
+        <button type="button" class="btn btn-primary big" id="start" data-en="Start" data-sv="Starta">Starta</button>
+        <p class="fine" data-en="No sign-up. Your answers stay in your browser until you choose to send them to us." data-sv="Ingen registrering. Svaren stannar i din webbläsare tills du själv väljer att skicka dem till oss.">Ingen registrering. Svaren stannar i din webbläsare tills du själv väljer att skicka dem till oss.</p>
+      </section>
+      <section id="app" hidden aria-live="polite"></section>
+    </main>
+
+    <footer>
+      <span>© <span id="year"></span> Ktronics AB. <span data-en="All rights reserved." data-sv="Alla rättigheter förbehållna.">Alla rättigheter förbehållna.</span></span>
+    </footer>
+  </div>
+  <script src="/assets/site.js"></script>
+  <script src="/brief/brief.js"></script>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Your home energy brief","url":"https://ktronics.se/brief/","inLanguage":["sv","en"],"publisher":{"@type":"Organization","name":"Ktronics AB","url":"https://ktronics.se/","email":"ktronicsdev@gmail.com","vatID":"SE559469350801"}}</script>
+</body>
+</html>
