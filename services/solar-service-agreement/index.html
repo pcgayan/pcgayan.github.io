@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <title data-en="Solar service agreement – Ktronics AB" data-sv="Serviceavtal för solceller – Ktronics AB">Serviceavtal för solceller – Ktronics AB</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Serviceavtal för solceller från Ktronics AB: övervakning dygnet runt, analys av felkoder, mjukvaruuppdateringar och årlig kontroll på plats. Bas 79 kr/mån, Premium 399 kr/mån." />
+  <link rel="canonical" href="https://ktronics.se/services/solar-service-agreement/" />
+  <meta name="author" content="Ktronics AB">
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --bg: #020617;
+      --text: #e5e7eb;
+      --card-bg: #020617;
+      --accent: #22c55e;
+      --border-subtle: #1f2937;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #0f172a 0, #020617 50%, #000 100%);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .page {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 8px 0 24px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-image {
+      height: 52px;
+      width: auto;
+      border-radius: 12px;
+      background: radial-gradient(circle at top, rgba(34,197,94,0.35), transparent 65%);
+      padding: 4px;
+      border: 1px solid rgba(148,163,184,0.2);
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.3rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .tagline {
+      font-size: 0.9rem;
+      color: #9ca3af;
+    }
+
+    .hero {
+      padding: 32px 0 28px;
+      display: grid;
+      grid-template-columns: minmax(0, 3.2fr) minmax(0, 2.2fr);
+      gap: 28px;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 3.2vw, 2.7rem);
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      color: #9ca3af;
+      margin-bottom: 16px;
+      max-width: 40rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.15);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 10px;
+      color: #a7f3d0;
+    }
+
+    .hero-subline {
+      font-size: 0.9rem;
+      color: #9ca3af;
+      margin-bottom: 16px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.1s, border-color 0.1s;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+      box-shadow: 0 14px 35px rgba(15, 118, 110, 0.55);
+    }
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 18px 45px rgba(15, 118, 110, 0.75);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: #e5e7eb;
+      border-color: #4b5563;
+    }
+    .btn-outline:hover {
+      background: #111827;
+      border-color: #6b7280;
+    }
+
+    .hero-footnote {
+      font-size: 0.8rem;
+      color: #6b7280;
+    }
+
+    .hero-card {
+      background: radial-gradient(circle at top left, rgba(34, 197, 94, 0.08), transparent 60%);
+      border-radius: 20px;
+      border: 1px solid var(--border-subtle);
+      padding: 18px 18px 16px;
+      font-size: 0.86rem;
+      color: #9ca3af;
+      box-shadow: 0 18px 45px rgba(15,23,42,0.9);
+    }
+
+    .hero-card h2 {
+      font-size: 1rem;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .pill {
+      font-size: 0.72rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid #1f2937;
+      background: rgba(15,23,42,0.9);
+      color: #9ca3af;
+    }
+
+    .section {
+      padding: 22px 0;
+      border-top: 1px solid #111827;
+      margin-top: 10px;
+    }
+
+    .section h2 {
+      font-size: 1.1rem;
+      margin-bottom: 12px;
+    }
+
+    .section-intro {
+      font-size: 0.9rem;
+      color: #9ca3af;
+      margin-bottom: 14px;
+      max-width: 40rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: linear-gradient(140deg, #020617, #020617);
+      border-radius: 16px;
+      padding: 14px 14px 16px;
+      border: 1px solid var(--border-subtle);
+      font-size: 0.9rem;
+    }
+
+    .card h3 {
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+    }
+
+    .muted {
+      color: #9ca3af;
+      font-size: 0.9rem;
+    }
+
+    .highlights {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .highlight-item {
+      font-size: 0.86rem;
+      color: #9ca3af;
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+
+    .highlight-bullet {
+      margin-top: 4px;
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    .contact-list {
+      list-style: none;
+      font-size: 0.9rem;
+    }
+    .contact-list li {
+      margin-bottom: 4px;
+    }
+
+    .email-cta {
+      margin-top: 24px;
+      padding: 28px;
+      background: linear-gradient(135deg, rgba(34, 197, 94, 0.15), rgba(15, 118, 110, 0.1));
+      border: 2px solid rgba(34, 197, 94, 0.4);
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 10px 40px rgba(15, 118, 110, 0.3);
+    }
+
+    .email-cta h2 {
+      font-size: 1.6rem;
+      margin-bottom: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--primary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .email-cta p {
+      color: #9ca3af;
+      margin-bottom: 18px;
+      font-size: 0.95rem;
+    }
+
+    footer {
+      border-top: 1px solid #111827;
+      margin-top: 24px;
+      padding-top: 14px;
+      font-size: 0.8rem;
+      color: #6b7280;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    @media (max-width: 840px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 720px) {
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+      }
+    }
+    </style>
+  <style>
+    body{min-height:100vh}
+    .tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+    .tier{position:relative;display:flex;flex-direction:column;padding:20px}
+    .tier.featured{border-color:rgba(34,197,94,.55);box-shadow:0 14px 40px rgba(15,118,110,.35)}
+    .tier h3{font-size:1.2rem;margin-bottom:4px}
+    .tier-flag{position:absolute;top:-11px;right:16px;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;background:var(--primary);color:#fff;border-radius:999px;padding:3px 10px}
+    .price{font-size:2.2rem;font-weight:700;color:var(--accent);line-height:1.1}
+    .price>span{font-size:1rem;font-weight:500;color:#9ca3af}
+    .price-note{font-size:.78rem;color:#6b7280;margin-bottom:10px}
+    .tier .btn{margin-top:auto;align-self:flex-start}
+    .checks{list-style:none;margin:12px 0 18px;font-size:.9rem}
+    .checks li{position:relative;padding-left:24px;margin-bottom:7px}
+    .checks li::before{content:"\2713";position:absolute;left:0;color:var(--accent);font-weight:700}
+    .hero-card .checks{margin:8px 0 10px}
+    .steps{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+    .steps li{counter-increment:s;position:relative;padding:14px 14px 14px 52px;border:1px solid var(--border-subtle);border-radius:16px}
+    .steps li::before{content:counter(s);position:absolute;left:14px;top:14px;width:26px;height:26px;border-radius:999px;background:rgba(34,197,94,.15);border:1px solid rgba(34,197,94,.4);color:#a7f3d0;display:flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:700}
+    .steps h3{font-size:.95rem;margin-bottom:4px}
+    .faq{border-bottom:1px solid var(--border-subtle);padding:12px 0}
+    .faq summary{cursor:pointer;font-weight:600}
+    .faq p{margin-top:8px;max-width:44rem}
+
+    .dd{position:relative;display:inline-block}
+    .dd-menu{display:none;position:absolute;top:100%;left:0;z-index:20;min-width:19rem;padding:8px;background:#020617;border:1px solid var(--border-subtle);border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.6)}
+    .dd-menu a{display:block;padding:7px 10px;border-radius:8px;border-bottom:0!important;white-space:nowrap}
+    .dd-menu a:hover{background:#0f172a;text-decoration:none}
+    .dd:hover .dd-menu,.dd:focus-within .dd-menu{display:block}
+    @media (hover:none) and (min-width:701px){.dd-menu{display:none!important}}
+    .topnav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:6px;font-size:.9rem}
+    .topnav a{color:var(--text);text-decoration:none;border-bottom:1px solid transparent}
+    .topnav a:hover,.topnav a[aria-current=page]{border-bottom-color:var(--primary)}
+    .lang{display:inline-flex;gap:6px;margin-left:6px}
+    .lang button{font:inherit;font-size:.75rem;background:none;color:var(--muted,#94a3b8);border:1px solid var(--border-subtle);border-radius:999px;padding:2px 10px;cursor:pointer}
+    .lang button[aria-pressed="true"]{color:var(--text);border-color:var(--primary)}
+    .menu-btn{display:none;background:none;border:1px solid var(--border-subtle);border-radius:8px;padding:8px 10px;cursor:pointer;margin-top:6px}
+    .menu-btn span{display:block;width:22px;height:2px;margin:4px 0;background:var(--text)}
+    @media (max-width:700px){.menu-btn{display:inline-block}.topnav{display:none;flex-direction:column;gap:0;margin-top:8px}.topnav.open{display:flex}.topnav>a,.topnav>.dd>a{display:block;padding:10px 0;border-bottom:1px solid var(--border-subtle)}.dd{display:block}.dd-menu{display:block!important;position:static;border:0;box-shadow:none;background:none;padding:0 0 0 14px;min-width:0}.dd-menu a{white-space:normal}.lang{padding-top:12px;margin-left:0}}
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="brand">
+        <img src="/assets/Ktronics.png" alt="Ktronics logo" class="logo-image" />
+        <div>
+          <div class="logo">Ktronics AB</div>
+          <div class="tagline" data-en="Electronics • Energy Systems • IT & Integration" data-sv="Elektronik • Energisystem • IT & integration">Elektronik • Energisystem • IT & integration</div>
+          <button class="menu-btn" type="button" aria-label="Meny" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button><nav class="topnav" id="nav" aria-label="Main"><a href="/" data-en="Home" data-sv="Hem">Hem</a><span class="dd"><a href="/services/" aria-current="page" data-en="Services" data-sv="Tjänster">Tjänster</a><span class="dd-menu"><a href="/services/energy-battery-solutions/" data-en="Energy &amp; battery solutions" data-sv="Energi- och batterilösningar">Energi- och batterilösningar</a><a href="/services/solar-service-agreement/" data-en="Solar service agreement" data-sv="Serviceavtal för solceller">Serviceavtal för solceller</a><a href="/services/power-electronics/" data-en="Power electronics &amp; systems engineering" data-sv="Kraftelektronik &amp; systemteknik">Kraftelektronik &amp; systemteknik</a><a href="/services/embedded-hardware/" data-en="Embedded &amp; hardware development" data-sv="Inbyggd &amp; hårdvaruutveckling">Inbyggd &amp; hårdvaruutveckling</a><a href="/services/software-cloud-integration/" data-en="Software, cloud &amp; integration" data-sv="Mjukvara, moln &amp; integration">Mjukvara, moln &amp; integration</a><a href="/services/it-consulting-operations/" data-en="IT consulting &amp; operations" data-sv="IT-konsulting &amp; drift">IT-konsulting &amp; drift</a><a href="/services/it-electronics-products/" data-en="IT &amp; electronics products" data-sv="IT- &amp; elektronikprodukter">IT- &amp; elektronikprodukter</a></span></span><a href="/brands/" data-en="Brands" data-sv="Varumärken">Varumärken</a><a href="/about/" data-en="About us" data-sv="Om oss">Om oss</a><a href="/contact/" data-en="Contact us" data-sv="Kontakt">Kontakt</a><span class="lang" role="group" aria-label="Language"><button type="button" id="b-en" aria-pressed="false">EN</button><button type="button" id="b-sv" aria-pressed="true">SV</button></span></nav>
+        </div>
+      </div>
+      <div class="tagline" data-en="Katrineholm, Sweden<br /> Org.nr: 559469-3508" data-sv="Katrineholm, Sverige<br /> Org.nr: 559469-3508">Katrineholm, Sverige<br /> Org.nr: 559469-3508</div>
+    </header>
+
+    <main>
+      <section class="hero" id="service">
+        <div>
+          <p class="tagline" data-en="&lt;a href=&quot;/services/&quot;&gt;Services&lt;/a&gt; › Service agreement" data-sv="&lt;a href=&quot;/services/&quot;&gt;Tjänster&lt;/a&gt; › Serviceavtal"><a href="/services/">Tjänster</a> › Serviceavtal</p>
+          <div class="badge" style="margin-top:12px" data-en="Solar service agreement" data-sv="Serviceavtal för solceller">Serviceavtal för solceller</div>
+          <h1 data-en="Are you getting everything out of your solar panels?" data-sv="Får du ut allt av dina solceller?">Får du ut allt av dina solceller?</h1>
+          <p data-en="A solar system should make electricity for 25 years. But an inverter that has stopped, or a string of panels that no longer delivers, is rarely noticed until the electricity bill arrives. With a service agreement we watch the system for you and get in touch before a small fault becomes a big one." data-sv="En solcellsanläggning ska ge el i 25 år. Men en växelriktare som stannat eller en panelsträng som slutat leverera märks sällan förrän elräkningen kommer. Med ett serviceavtal håller vi koll på anläggningen åt dig och hör av oss innan ett litet fel blir ett stort.">En solcellsanläggning ska ge el i 25 år. Men en växelriktare som stannat eller en panelsträng som slutat leverera märks sällan förrän elräkningen kommer. Med ett serviceavtal håller vi koll på anläggningen åt dig och hör av oss innan ett litet fel blir ett stort.</p>
+          <div class="hero-actions"><span data-en="&lt;a class=&quot;btn btn-primary&quot; href=&quot;#priser&quot;&gt;See plans and prices&lt;/a&gt;" data-sv="&lt;a class=&quot;btn btn-primary&quot; href=&quot;#priser&quot;&gt;Se avtal och priser&lt;/a&gt;"><a class="btn btn-primary" href="#priser">Se avtal och priser</a></span><span data-en="&lt;a class=&quot;btn btn-outline&quot; href=&quot;https://wa.me/46721819572?text=Hello%20Ktronics%20AB%2C%20I%20would%20like%20to%20know%20more%20about%20the%20solar%20service%20agreement.&quot; rel=&quot;noopener&quot;&gt;Ask us on WhatsApp&lt;/a&gt;" data-sv="&lt;a class=&quot;btn btn-outline&quot; href=&quot;https://wa.me/46721819572?text=Hej%20Ktronics%20AB%2C%20jag%20vill%20veta%20mer%20om%20serviceavtal%20f%C3%B6r%20solceller.&quot; rel=&quot;noopener&quot;&gt;Fråga oss på WhatsApp&lt;/a&gt;"><a class="btn btn-outline" href="https://wa.me/46721819572?text=Hej%20Ktronics%20AB%2C%20jag%20vill%20veta%20mer%20om%20serviceavtal%20f%C3%B6r%20solceller." rel="noopener">Fråga oss på WhatsApp</a></span></div>
+        </div>
+        <aside class="hero-card">
+          <h2 data-en="What you get" data-sv="Det här ingår">Det här ingår</h2>
+          <ul class="checks"><li data-en="24/7 monitoring" data-sv="Övervakning dygnet runt">Övervakning dygnet runt</li><li data-en="Alerts and fault-code analysis" data-sv="Larm och analys av felkoder">Larm och analys av felkoder</li><li data-en="Software updates" data-sv="Mjukvaruuppdateringar">Mjukvaruuppdateringar</li><li data-en="Yearly on-site check" data-sv="Årlig kontroll på plats">Årlig kontroll på plats</li><li data-en="Priority on faults and discount on spare parts" data-sv="Förtur vid fel och rabatt på reservdelar">Förtur vid fel och rabatt på reservdelar</li></ul>
+          <p class="hero-footnote" data-en="Also for systems someone else installed." data-sv="Även för anläggningar som någon annan har installerat.">Även för anläggningar som någon annan har installerat.</p>
+        </aside>
+      </section>
+
+      <section class="section">
+        <h2 data-en="What usually goes wrong" data-sv="Det här brukar gå fel">Det här brukar gå fel</h2>
+        <div class="grid"><div class="card"><h3 data-en="Faults nobody sees" data-sv="Fel som ingen ser">Fel som ingen ser</h3><p class="muted" data-en="The inverter shows a fault code, the logger loses Wi-Fi or a string of panels gives nothing. The system looks fine from the street but makes less power." data-sv="Växelriktaren visar en felkod, loggern tappar wifi eller en panelsträng ger noll. Anläggningen ser hel ut från gatan men producerar mindre.">Växelriktaren visar en felkod, loggern tappar wifi eller en panelsträng ger noll. Anläggningen ser hel ut från gatan men producerar mindre.</p></div><div class="card"><h3 data-en="Fault codes that are hard to read" data-sv="Felkoder som är svåra att tolka">Felkoder som är svåra att tolka</h3><p class="muted" data-en="The app says &amp;ldquo;Grid fault&amp;rdquo; or &amp;ldquo;Isolation error&amp;rdquo;. We know what the codes mean and what needs to be done." data-sv="Appen säger &amp;rdquo;Grid fault&amp;rdquo; eller &amp;rdquo;Isolation error&amp;rdquo;. Vi vet vad koderna betyder och vad som behöver göras.">Appen säger &rdquo;Grid fault&rdquo; eller &rdquo;Isolation error&rdquo;. Vi vet vad koderna betyder och vad som behöver göras.</p></div><div class="card"><h3 data-en="Wear and loose connections" data-sv="Slitage och lösa kontakter">Slitage och lösa kontakter</h3><p class="muted" data-en="Connectors, cables and mountings age in sun, frost and wind. A loose connector gets hot and can become a fire risk." data-sv="Kontakter, kablar och infästningar åldras i sol, kyla och vind. En glappande kontakt blir varm och kan bli en brandrisk.">Kontakter, kablar och infästningar åldras i sol, kyla och vind. En glappande kontakt blir varm och kan bli en brandrisk.</p></div></div>
+        <p class="section-intro" style="margin-top:16px" data-en="Preventive maintenance makes your investment last longer and helps you keep your warranties." data-sv="Förebyggande underhåll förlänger livslängden på din investering och hjälper dig att behålla garantierna.">Förebyggande underhåll förlänger livslängden på din investering och hjälper dig att behålla garantierna.</p>
+      </section>
+
+      <section class="section" id="priser">
+        <h2 data-en="Choose your agreement" data-sv="Välj avtal">Välj avtal</h2>
+        <p class="section-intro" data-en="Prices per month, VAT included. The agreement runs for 12 months." data-sv="Priser per månad, inklusive moms. Avtalet gäller i 12 månader.">Priser per månad, inklusive moms. Avtalet gäller i 12 månader.</p>
+        <div class="tiers">
+          <div class="card tier"><h3>Bas</h3><p class="price">79 kr<span><span data-en="/month" data-sv="/mån">/mån</span></span></p><p class="price-note" data-en="VAT included" data-sv="inklusive moms">inklusive moms</p><p class="muted" data-en="For you who want to know the system is working." data-sv="För dig som vill veta att anläggningen fungerar.">För dig som vill veta att anläggningen fungerar.</p><ul class="checks"><li data-en="24/7 monitoring, with an alert on a fault or low production" data-sv="Övervakning dygnet runt, med larm vid fel eller låg produktion">Övervakning dygnet runt, med larm vid fel eller låg produktion</li><li data-en="We read the fault codes and tell you what needs doing" data-sv="Vi analyserar felkoder och säger vad som behöver göras">Vi analyserar felkoder och säger vad som behöver göras</li><li data-en="Support by phone, email and WhatsApp" data-sv="Support via telefon, e-post och WhatsApp">Support via telefon, e-post och WhatsApp</li><li data-en="10% off spare parts" data-sv="10 % rabatt på reservdelar">10 % rabatt på reservdelar</li></ul><span data-en="&lt;a class=&quot;btn btn-primary&quot; href=&quot;https://wa.me/46721819572?text=Hello%20Ktronics%20AB%2C%20I%20would%20like%20the%20Bas%20service%20agreement%20for%20my%20solar%20system.&quot; rel=&quot;noopener&quot;&gt;Choose Bas&lt;/a&gt;" data-sv="&lt;a class=&quot;btn btn-primary&quot; href=&quot;https://wa.me/46721819572?text=Hej%20Ktronics%20AB%2C%20jag%20vill%20teckna%20serviceavtal%20Bas%20f%C3%B6r%20mina%20solceller.&quot; rel=&quot;noopener&quot;&gt;Välj Bas&lt;/a&gt;"><a class="btn btn-primary" href="https://wa.me/46721819572?text=Hej%20Ktronics%20AB%2C%20jag%20vill%20teckna%20serviceavtal%20Bas%20f%C3%B6r%20mina%20solceller." rel="noopener">Välj Bas</a></span></div>
+          <div class="card tier featured"><span class="tier-flag" data-en="Most cover" data-sv="Mest trygghet">Mest trygghet</span><h3>Premium</h3><p class="price">399 kr<span><span data-en="/month" data-sv="/mån">/mån</span></span></p><p class="price-note" data-en="VAT included" data-sv="inklusive moms">inklusive moms</p><p class="muted" data-en="For you who want us to look after the whole system." data-sv="För dig som vill att vi tar hand om hela anläggningen.">För dig som vill att vi tar hand om hela anläggningen.</p><ul class="checks"><li data-en="&lt;strong&gt;Everything in Bas&lt;/strong&gt;" data-sv="&lt;strong&gt;Allt i Bas&lt;/strong&gt;"><strong>Allt i Bas</strong></li><li data-en="We update the software in the inverter and battery" data-sv="Vi uppdaterar mjukvaran i växelriktare och batteri">Vi uppdaterar mjukvaran i växelriktare och batteri</li><li data-en="A yearly check on site: panels, inverter, cabling, mountings and fuse box" data-sv="Årlig kontroll på plats: paneler, växelriktare, kablage, infästningar och elcentral">Årlig kontroll på plats: paneler, växelriktare, kablage, infästningar och elcentral</li><li data-en="A written report after each check" data-sv="Skriftlig rapport efter varje kontroll">Skriftlig rapport efter varje kontroll</li><li data-en="Priority when you report a fault" data-sv="Förtur när du anmäler ett fel">Förtur när du anmäler ett fel</li><li data-en="Help with warranty claims to the manufacturer" data-sv="Hjälp med garantiärenden mot tillverkaren">Hjälp med garantiärenden mot tillverkaren</li><li data-en="20% off spare parts" data-sv="20 % rabatt på reservdelar">20 % rabatt på reservdelar</li></ul><span data-en="&lt;a class=&quot;btn btn-primary&quot; href=&quot;https://wa.me/46721819572?text=Hello%20Ktronics%20AB%2C%20I%20would%20like%20the%20Premium%20service%20agreement%20for%20my%20solar%20system.&quot; rel=&quot;noopener&quot;&gt;Choose Premium&lt;/a&gt;" data-sv="&lt;a class=&quot;btn btn-primary&quot; href=&quot;https://wa.me/46721819572?text=Hej%20Ktronics%20AB%2C%20jag%20vill%20teckna%20serviceavtal%20Premium%20f%C3%B6r%20mina%20solceller.&quot; rel=&quot;noopener&quot;&gt;Välj Premium&lt;/a&gt;"><a class="btn btn-primary" href="https://wa.me/46721819572?text=Hej%20Ktronics%20AB%2C%20jag%20vill%20teckna%20serviceavtal%20Premium%20f%C3%B6r%20mina%20solceller." rel="noopener">Välj Premium</a></span></div>
+        </div>
+        <p class="muted" style="margin-top:14px" data-en="On-site work beyond the yearly check is charged by the hour, at a lower rate for agreement customers." data-sv="Arbete på plats utöver den årliga kontrollen debiteras per timme, till rabatterat pris för avtalskunder.">Arbete på plats utöver den årliga kontrollen debiteras per timme, till rabatterat pris för avtalskunder.</p>
+      </section>
+
+      <section class="section">
+        <h2 data-en="How it works" data-sv="Så går det till">Så går det till</h2>
+        <ol class="steps"><li><h3 data-en="Get in touch" data-sv="Hör av dig">Hör av dig</h3><p class="muted" data-en="Tell us the brand of your inverter and the size of your system." data-sv="Berätta vilket märke av växelriktare du har och hur stor anläggningen är.">Berätta vilket märke av växelriktare du har och hur stor anläggningen är.</p></li><li><h3 data-en="We connect the monitoring" data-sv="Vi kopplar in övervakningen">Vi kopplar in övervakningen</h3><p class="muted" data-en="You give us access to the system in the manufacturer&#x27;s app. Before the agreement starts we go through the condition of the system." data-sv="Du ger oss åtkomst till anläggningen i tillverkarens app. Innan avtalet börjar går vi igenom anläggningens skick.">Du ger oss åtkomst till anläggningen i tillverkarens app. Innan avtalet börjar går vi igenom anläggningens skick.</p></li><li><h3 data-en="We keep watch" data-sv="Vi håller koll">Vi håller koll</h3><p class="muted" data-en="When an alert comes in we read the fault code and get in touch with what happened and what needs to be done." data-sv="Kommer ett larm läser vi felkoden och hör av oss med vad som hänt och vad som behöver göras.">Kommer ett larm läser vi felkoden och hör av oss med vad som hänt och vad som behöver göras.</p></li></ol>
+      </section>
+
+      <section class="section">
+        <h2 data-en="Common questions" data-sv="Vanliga frågor">Vanliga frågor</h2>
+        <details class="faq"><summary data-en="Can I sign up if you did not install the system?" data-sv="Kan jag teckna avtal om ni inte installerade anläggningen?">Kan jag teckna avtal om ni inte installerade anläggningen?</summary><p class="muted" data-en="Yes. We look after systems no matter who installed them. Before the agreement starts we go through the condition of the system and its paperwork." data-sv="Ja. Vi tar hand om anläggningar oavsett vem som installerade dem. Innan avtalet börjar går vi igenom anläggningens skick och dokumentation.">Ja. Vi tar hand om anläggningar oavsett vem som installerade dem. Innan avtalet börjar går vi igenom anläggningens skick och dokumentation.</p></details>
+        <details class="faq"><summary data-en="Which brands can you monitor?" data-sv="Vilka märken kan ni övervaka?">Vilka märken kan ni övervaka?</summary><p class="muted" data-en="We monitor through the manufacturer&#x27;s cloud service. Solis, Deye, SolaX and systems with a SOLARMAN logger we connect straight away. If you have another brand, we check it before you sign up." data-sv="Vi övervakar via tillverkarens molntjänst. Solis, Deye, SolaX och anläggningar med SOLARMAN-logger kopplar vi in direkt. Har du ett annat märke kollar vi det innan du tecknar avtal.">Vi övervakar via tillverkarens molntjänst. Solis, Deye, SolaX och anläggningar med SOLARMAN-logger kopplar vi in direkt. Har du ett annat märke kollar vi det innan du tecknar avtal.</p></details>
+        <details class="faq"><summary data-en="How is this different from the manufacturer&#x27;s warranty?" data-sv="Vad är skillnaden mot tillverkarens garanti?">Vad är skillnaden mot tillverkarens garanti?</summary><p class="muted" data-en="The warranty covers faults in the product itself, but rarely troubleshooting, travel or labour. With the service agreement we find the fault, and with Premium we handle the warranty claim for you." data-sv="Garantin täcker fel på själva produkten, men sällan felsökning, resor eller arbete. Med serviceavtalet hittar vi felet, och med Premium sköter vi garantiärendet åt dig.">Garantin täcker fel på själva produkten, men sällan felsökning, resor eller arbete. Med serviceavtalet hittar vi felet, och med Premium sköter vi garantiärendet åt dig.</p></details>
+        <details class="faq"><summary data-en="How long does the agreement run?" data-sv="Hur länge gäller avtalet?">Hur länge gäller avtalet?</summary><p class="muted" data-en="12 months. After that it renews 12 months at a time. To end it, cancel at least one month before a new period starts." data-sv="12 månader. Sedan förlängs det med 12 månader i taget. Vill du avsluta säger du upp det senast en månad innan en ny period börjar.">12 månader. Sedan förlängs det med 12 månader i taget. Vill du avsluta säger du upp det senast en månad innan en ny period börjar.</p></details>
+        <details class="faq"><summary data-en="Where do you do on-site checks?" data-sv="Var gör ni kontroller på plats?">Var gör ni kontroller på plats?</summary><p class="muted" data-en="We are based in Katrineholm and visit customers in Sörmland and nearby counties. The monitoring works anywhere in Sweden." data-sv="Vi utgår från Katrineholm och besöker kunder i Sörmland och närliggande län. Övervakningen fungerar i hela Sverige.">Vi utgår från Katrineholm och besöker kunder i Sörmland och närliggande län. Övervakningen fungerar i hela Sverige.</p></details>
+      </section>
+
+      <div class="email-cta">
+        <h2 data-en="Want to sign up?" data-sv="Vill du teckna avtal?">Vill du teckna avtal?</h2>
+        <p data-en="Message us or call &lt;a href=&quot;tel:+46721819572&quot;&gt;+46 72 181 9572&lt;/a&gt; and we will help you choose the right agreement for your system." data-sv="Skriv till oss eller ring &lt;a href=&quot;tel:+46721819572&quot;&gt;072-181 95 72&lt;/a&gt;, så hjälper vi dig att välja rätt avtal för din anläggning.">Skriv till oss eller ring <a href="tel:+46721819572">072-181 95 72</a>, så hjälper vi dig att välja rätt avtal för din anläggning.</p>
+        <div class="hero-actions" style="justify-content:center"><span data-en="&lt;a class=&quot;btn btn-primary&quot; href=&quot;https://wa.me/46721819572?text=Hello%20Ktronics%20AB%2C%20I%20would%20like%20to%20know%20more%20about%20the%20solar%20service%20agreement.&quot; rel=&quot;noopener&quot;&gt;Message us on WhatsApp&lt;/a&gt;" data-sv="&lt;a class=&quot;btn btn-primary&quot; href=&quot;https://wa.me/46721819572?text=Hej%20Ktronics%20AB%2C%20jag%20vill%20veta%20mer%20om%20serviceavtal%20f%C3%B6r%20solceller.&quot; rel=&quot;noopener&quot;&gt;Skriv på WhatsApp&lt;/a&gt;"><a class="btn btn-primary" href="https://wa.me/46721819572?text=Hej%20Ktronics%20AB%2C%20jag%20vill%20veta%20mer%20om%20serviceavtal%20f%C3%B6r%20solceller." rel="noopener">Skriv på WhatsApp</a></span><span data-en="&lt;a class=&quot;btn btn-outline&quot; href=&quot;mailto:ktronicsdev@gmail.com?subject=Solar%20service%20agreement&quot;&gt;Send an email&lt;/a&gt;" data-sv="&lt;a class=&quot;btn btn-outline&quot; href=&quot;mailto:ktronicsdev@gmail.com?subject=Serviceavtal%20solceller&quot;&gt;Skicka e-post&lt;/a&gt;"><a class="btn btn-outline" href="mailto:ktronicsdev@gmail.com?subject=Serviceavtal%20solceller">Skicka e-post</a></span></div>
+      </div>
+      <p style="margin-top:20px" data-en="&lt;a href=&quot;/services/energy-battery-solutions/&quot;&gt;Energy &amp;amp; battery solutions&lt;/a&gt; · &lt;a href=&quot;/services/&quot;&gt;All services&lt;/a&gt;" data-sv="&lt;a href=&quot;/services/energy-battery-solutions/&quot;&gt;Energi- och batterilösningar&lt;/a&gt; · &lt;a href=&quot;/services/&quot;&gt;Alla tjänster&lt;/a&gt;"><a href="/services/energy-battery-solutions/">Energi- och batterilösningar</a> · <a href="/services/">Alla tjänster</a></p>
+    </main>
+
+    <footer>
+      <span>© <span id="year"></span> Ktronics AB. <span data-en="All rights reserved." data-sv="Alla rättigheter förbehållna.">Alla rättigheter förbehållna.</span></span>
+    </footer>
+  </div>
+  <script src="/assets/site.js"></script>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Serviceavtal för solceller", "alternateName": "Solar service agreement", "serviceType": "Solar system maintenance and monitoring", "url": "https://ktronics.se/services/solar-service-agreement/", "areaServed": {"@type": "Country", "name": "Sweden"}, "provider": {"@type": "Organization", "name": "Ktronics AB", "url": "https://ktronics.se/", "telephone": "+46721819572", "email": "ktronicsdev@gmail.com", "vatID": "SE559469350801", "address": {"@type": "PostalAddress", "addressLocality": "Katrineholm", "addressCountry": "SE"}}, "offers": [{"@type": "Offer", "name": "Bas", "price": "79", "priceCurrency": "SEK", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "79", "priceCurrency": "SEK", "unitText": "month", "valueAddedTaxIncluded": true}}, {"@type": "Offer", "name": "Premium", "price": "399", "priceCurrency": "SEK", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "399", "priceCurrency": "SEK", "unitText": "month", "valueAddedTaxIncluded": true}}]}</script>
+</body>
+</html>

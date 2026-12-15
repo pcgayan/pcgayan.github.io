@@ -7,6 +7,7 @@ Official website for Ktronics AB - Electronics, Energy Systems & IT Solutions
 This is the corporate website for Ktronics AB, an independent Swedish engineering and consulting company based in Katrineholm, Sweden. The company delivers engineering and consulting services across:
 
 - Energy & battery solutions
+- Solar service agreement (Bas / Premium monthly plans, /services/solar-service-agreement/)
 - Power electronics & systems engineering
 - Software, cloud & integration
 - Embedded & hardware development
