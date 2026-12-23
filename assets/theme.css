@@ -1,0 +1,123 @@
+/* ktronics.se light theme (23 Dec 2026): pale white background, logo blue #2EA1DB and orange #F7A72E.
+   Linked after each page's own <style>, so it only overrides colours, borders and shadows. */
+:root {
+  --logo-blue: #2ea1db;
+  --logo-orange: #f7a72e;
+  --primary: #1877ad;        /* logo blue, deepened so white text on it is readable (4.9:1) */
+  --primary-dark: #156fa3;
+  --accent: #156fa3;          /* links and prices (5.2:1 on the background) */
+  --bg: #f6f9fc;
+  --text: #1b2b3a;
+  --muted: #51606f;
+  --faint: #647280;
+  --card-bg: #ffffff;
+  --border-subtle: #e2ebf3;
+  --blue-tint: #eaf5fc;
+  --orange-tint: #fef4e7;
+}
+
+body {
+  background:
+    radial-gradient(900px 420px at 0% 0%, rgba(247, 167, 46, 0.10), transparent 70%),
+    radial-gradient(900px 480px at 100% 0%, rgba(46, 161, 219, 0.13), transparent 70%),
+    var(--bg);
+  color: var(--text);
+}
+/* thin stripe across the top in the logo's proportions: orange, then blue */
+body::before {
+  content: "";
+  display: block;
+  height: 6px;
+  background: linear-gradient(90deg, var(--logo-orange) 0 28%, var(--logo-blue) 28% 100%);
+}
+
+a { color: var(--accent); }
+
+header { border-bottom-color: var(--border-subtle); }
+.logo-image { background: none; border: 0; padding: 0; border-radius: 8px; }
+.logo { color: var(--primary); }
+.tagline { color: var(--muted); }
+
+.topnav a { color: var(--text); border-bottom-width: 2px; }
+.topnav a:hover, .topnav a[aria-current=page] { border-bottom-color: var(--logo-orange); }
+.dd-menu { background: #fff; border-color: var(--border-subtle); box-shadow: 0 12px 30px rgba(27, 43, 58, 0.12); }
+.dd-menu a:hover { background: var(--blue-tint); }
+.lang button { color: var(--muted); border-color: #cbd8e3; }
+.lang button[aria-pressed="true"] { color: var(--text); border-color: var(--primary); background: var(--blue-tint); }
+.menu-btn { border-color: #cbd8e3; }
+.menu-btn span { background: var(--text); }
+
+.hero p, .hero-subline, .section-intro, .muted, .highlight-item, .email-cta p { color: var(--muted); }
+.hero-footnote, .price-note { color: var(--faint); }
+
+.badge {
+  background: var(--orange-tint);
+  border-color: rgba(247, 167, 46, 0.6);
+  color: #8a5200;
+}
+
+/* main call to action in logo orange with dark text (7.2:1); second button outlined in blue */
+.btn-primary {
+  background: var(--logo-orange);
+  color: var(--text);
+  box-shadow: 0 8px 22px rgba(247, 167, 46, 0.35);
+}
+.btn-primary:hover { background: #f59e1b; box-shadow: 0 12px 28px rgba(247, 167, 46, 0.45); }
+.btn-outline { color: var(--primary); border-color: var(--primary); background: #fff; }
+.btn-outline:hover { background: var(--blue-tint); border-color: var(--primary-dark); }
+
+.hero-card {
+  background: #fff;
+  border-color: var(--border-subtle);
+  border-top: 4px solid var(--logo-blue);
+  color: var(--muted);
+  box-shadow: 0 10px 30px rgba(27, 43, 58, 0.08);
+}
+.hero-card h2 { color: var(--text); }
+.pill { background: var(--blue-tint); border-color: #cfe6f5; color: #155e8c; }
+
+.section { border-top-color: var(--border-subtle); }
+.card {
+  background: #fff;
+  border-color: var(--border-subtle);
+  box-shadow: 0 4px 16px rgba(27, 43, 58, 0.05);
+}
+.highlight-bullet { background: var(--logo-orange); }
+
+.email-cta {
+  background: linear-gradient(135deg, rgba(46, 161, 219, 0.12), rgba(247, 167, 46, 0.14));
+  border: 1px solid #d5e6f2;
+  box-shadow: 0 10px 30px rgba(27, 43, 58, 0.06);
+}
+.email-cta h2 { background: none; -webkit-text-fill-color: currentColor; color: var(--text); }
+
+/* service agreement page */
+.tier.featured { border: 2px solid var(--logo-orange); box-shadow: 0 12px 32px rgba(247, 167, 46, 0.22); }
+.tier-flag { background: var(--logo-orange); color: var(--text); font-weight: 700; }
+.price { color: var(--primary-dark); }
+.price > span { color: var(--muted); }
+.checks li::before { color: var(--primary); }
+.steps li { background: #fff; border-color: var(--border-subtle); }
+.steps li::before { background: var(--blue-tint); border-color: var(--logo-blue); color: var(--primary-dark); }
+.faq { border-bottom-color: var(--border-subtle); }
+
+footer { border-top-color: var(--border-subtle); color: var(--faint); }
+
+/* home energy brief (/brief/) */
+.lead, .gets, .oneline, .next p, .qcount, .hint, .apps, .lever p, .ref p, .form label, .linkbtn { color: var(--muted); }
+.fine { color: var(--faint); }
+.linkbtn:hover { color: var(--text); }
+.bar { background: var(--border-subtle); }
+.bar i { background: linear-gradient(90deg, var(--logo-orange), var(--logo-blue)); }
+.opt { background: #fff; border-color: #d5e1eb; color: var(--text); }
+.opt:hover { border-color: var(--logo-blue); }
+.opt .tick { border-color: #9aaab8; }
+.opt[aria-pressed="true"] { border-color: var(--primary); background: var(--blue-tint); }
+.opt[aria-pressed="true"] .tick { border-color: var(--primary); background: var(--primary); }
+.opt[aria-pressed="true"] .tick::after { background: #fff; }
+.res-card { background: #fff; box-shadow: 0 4px 16px rgba(27, 43, 58, 0.05); }
+.res-card h2 { color: var(--primary-dark); }
+.lever { border-top-color: var(--border-subtle); }
+.next { border-color: var(--logo-orange); }
+.form input, .form textarea { background: #fff; border-color: #cbd8e3; color: var(--text); }
+.copied { color: var(--primary-dark); }
