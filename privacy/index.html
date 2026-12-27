@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <title data-en="Privacy policy – Ktronics AB" data-sv="Integritetspolicy – Ktronics AB">Integritetspolicy – Ktronics AB</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Så hanterar Ktronics AB personuppgifter: webbplatsen har inga kakor och ingen spårning, och namn och telefonnummer från förfrågningar och Facebook-annonser används bara för att svara dig." />
+  <link rel="canonical" href="https://ktronics.se/privacy/" />
+  <meta name="author" content="Ktronics AB">
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --bg: #020617;
+      --text: #e5e7eb;
+      --card-bg: #020617;
+      --accent: #22c55e;
+      --border-subtle: #1f2937;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #0f172a 0, #020617 50%, #000 100%);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .page {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 8px 0 24px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-image {
+      height: 52px;
+      width: auto;
+      border-radius: 12px;
+      background: radial-gradient(circle at top, rgba(34,197,94,0.35), transparent 65%);
+      padding: 4px;
+      border: 1px solid rgba(148,163,184,0.2);
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.3rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .tagline {
+      font-size: 0.9rem;
+      color: #9ca3af;
+    }
+
+    .hero {
+      padding: 32px 0 28px;
+      display: grid;
+      grid-template-columns: minmax(0, 3.2fr) minmax(0, 2.2fr);
+      gap: 28px;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 3.2vw, 2.7rem);
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      color: #9ca3af;
+      margin-bottom: 16px;
+      max-width: 40rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.15);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 10px;
+      color: #a7f3d0;
+    }
+
+    .hero-subline {
+      font-size: 0.9rem;
+      color: #9ca3af;
+      margin-bottom: 16px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.1s, border-color 0.1s;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+      box-shadow: 0 14px 35px rgba(15, 118, 110, 0.55);
+    }
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 18px 45px rgba(15, 118, 110, 0.75);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: #e5e7eb;
+      border-color: #4b5563;
+    }
+    .btn-outline:hover {
+      background: #111827;
+      border-color: #6b7280;
+    }
+
+    .hero-footnote {
+      font-size: 0.8rem;
+      color: #6b7280;
+    }
+
+    .hero-card {
+      background: radial-gradient(circle at top left, rgba(34, 197, 94, 0.08), transparent 60%);
+      border-radius: 20px;
+      border: 1px solid var(--border-subtle);
+      padding: 18px 18px 16px;
+      font-size: 0.86rem;
+      color: #9ca3af;
+      box-shadow: 0 18px 45px rgba(15,23,42,0.9);
+    }
+
+    .hero-card h2 {
+      font-size: 1rem;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .pill {
+      font-size: 0.72rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid #1f2937;
+      background: rgba(15,23,42,0.9);
+      color: #9ca3af;
+    }
+
+    .section {
+      padding: 22px 0;
+      border-top: 1px solid #111827;
+      margin-top: 10px;
+    }
+
+    .section h2 {
+      font-size: 1.1rem;
+      margin-bottom: 12px;
+    }
+
+    .section-intro {
+      font-size: 0.9rem;
+      color: #9ca3af;
+      margin-bottom: 14px;
+      max-width: 40rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: linear-gradient(140deg, #020617, #020617);
+      border-radius: 16px;
+      padding: 14px 14px 16px;
+      border: 1px solid var(--border-subtle);
+      font-size: 0.9rem;
+    }
+
+    .card h3 {
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+    }
+
+    .muted {
+      color: #9ca3af;
+      font-size: 0.9rem;
+    }
+
+    .highlights {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .highlight-item {
+      font-size: 0.86rem;
+      color: #9ca3af;
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+
+    .highlight-bullet {
+      margin-top: 4px;
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    .contact-list {
+      list-style: none;
+      font-size: 0.9rem;
+    }
+    .contact-list li {
+      margin-bottom: 4px;
+    }
+
+    .email-cta {
+      margin-top: 24px;
+      padding: 28px;
+      background: linear-gradient(135deg, rgba(34, 197, 94, 0.15), rgba(15, 118, 110, 0.1));
+      border: 2px solid rgba(34, 197, 94, 0.4);
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 10px 40px rgba(15, 118, 110, 0.3);
+    }
+
+    .email-cta h2 {
+      font-size: 1.6rem;
+      margin-bottom: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--primary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .email-cta p {
+      color: #9ca3af;
+      margin-bottom: 18px;
+      font-size: 0.95rem;
+    }
+
+    footer {
+      border-top: 1px solid #111827;
+      margin-top: 24px;
+      padding-top: 14px;
+      font-size: 0.8rem;
+      color: #6b7280;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    @media (max-width: 840px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 720px) {
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+      }
+    }
+    </style>
+  <style>
+    body{min-height:100vh}
+    .dd{position:relative;display:inline-block}
+    .dd-menu{display:none;position:absolute;top:100%;left:0;z-index:20;min-width:19rem;padding:8px;background:#020617;border:1px solid var(--border-subtle);border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.6)}
+    .dd-menu a{display:block;padding:7px 10px;border-radius:8px;border-bottom:0!important;white-space:nowrap}
+    .dd-menu a:hover{background:#0f172a;text-decoration:none}
+    .dd:hover .dd-menu,.dd:focus-within .dd-menu{display:block}
+    @media (hover:none) and (min-width:701px){.dd-menu{display:none!important}}
+    .topnav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:6px;font-size:.9rem}
+    .topnav a{color:var(--text);text-decoration:none;border-bottom:1px solid transparent}
+    .topnav a:hover,.topnav a[aria-current=page]{border-bottom-color:var(--primary)}
+    .lang{display:inline-flex;gap:6px;margin-left:6px}
+    .lang button{font:inherit;font-size:.75rem;background:none;color:var(--muted,#94a3b8);border:1px solid var(--border-subtle);border-radius:999px;padding:2px 10px;cursor:pointer}
+    .lang button[aria-pressed="true"]{color:var(--text);border-color:var(--primary)}
+    .menu-btn{display:none;background:none;border:1px solid var(--border-subtle);border-radius:8px;padding:8px 10px;cursor:pointer;margin-top:6px}
+    .menu-btn span{display:block;width:22px;height:2px;margin:4px 0;background:var(--text)}
+    @media (max-width:700px){.menu-btn{display:inline-block}.topnav{display:none;flex-direction:column;gap:0;margin-top:8px}.topnav.open{display:flex}.topnav>a,.topnav>.dd>a{display:block;padding:10px 0;border-bottom:1px solid var(--border-subtle)}.dd{display:block}.dd-menu{display:block!important;position:static;border:0;box-shadow:none;background:none;padding:0 0 0 14px;min-width:0}.dd-menu a{white-space:normal}.lang{padding-top:12px;margin-left:0}}
+  </style>
+  <style>.hero-policy{padding:32px 0 8px}.hero-policy h1{font-size:clamp(2rem,3.2vw,2.7rem);margin-bottom:12px}.policy p{max-width:44rem;margin-bottom:10px}.policy code{font-size:.9em;background:var(--blue-tint,#eaf5fc);border-radius:4px;padding:1px 5px}</style>
+  <link rel="stylesheet" href="/assets/theme.css" />
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="brand">
+        <img src="/assets/Ktronics.png" alt="Ktronics logo" class="logo-image" />
+        <div>
+          <div class="logo">Ktronics AB</div>
+          <div class="tagline" data-en="Electronics • Energy Systems • IT & Integration" data-sv="Elektronik • Energisystem • IT & integration">Elektronik • Energisystem • IT & integration</div>
+          <button class="menu-btn" type="button" aria-label="Meny" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button><nav class="topnav" id="nav" aria-label="Main"><a href="/" data-en="Home" data-sv="Hem">Hem</a><span class="dd"><a href="/services/" data-en="Services" data-sv="Tjänster">Tjänster</a><span class="dd-menu"><a href="/services/energy-battery-solutions/" data-en="Energy &amp; battery solutions" data-sv="Energi- och batterilösningar">Energi- och batterilösningar</a><a href="/services/solar-service-agreement/" data-en="Solar service agreement" data-sv="Serviceavtal för solceller">Serviceavtal för solceller</a><a href="/services/power-electronics/" data-en="Power electronics &amp; systems engineering" data-sv="Kraftelektronik &amp; systemteknik">Kraftelektronik &amp; systemteknik</a><a href="/services/embedded-hardware/" data-en="Embedded &amp; hardware development" data-sv="Inbyggd &amp; hårdvaruutveckling">Inbyggd &amp; hårdvaruutveckling</a><a href="/services/software-cloud-integration/" data-en="Software, cloud &amp; integration" data-sv="Mjukvara, moln &amp; integration">Mjukvara, moln &amp; integration</a><a href="/services/it-consulting-operations/" data-en="IT consulting &amp; operations" data-sv="IT-konsulting &amp; drift">IT-konsulting &amp; drift</a><a href="/services/it-electronics-products/" data-en="IT &amp; electronics products" data-sv="IT- &amp; elektronikprodukter">IT- &amp; elektronikprodukter</a></span></span><a href="/brands/" data-en="Brands" data-sv="Varumärken">Varumärken</a><a href="/about/" data-en="About us" data-sv="Om oss">Om oss</a><a href="/contact/" data-en="Contact us" data-sv="Kontakt">Kontakt</a><span class="lang" role="group" aria-label="Language"><button type="button" id="b-en" aria-pressed="false">EN</button><button type="button" id="b-sv" aria-pressed="true">SV</button></span></nav>
+        </div>
+      </div>
+      <div class="tagline" data-en="Katrineholm, Sweden<br /> Org.nr: 559469-3508" data-sv="Katrineholm, Sverige<br /> Org.nr: 559469-3508">Katrineholm, Sverige<br /> Org.nr: 559469-3508</div>
+    </header>
+
+    <main>
+      <section class="hero-policy">
+        <div class="badge" data-en="Privacy" data-sv="Integritet">Integritet</div>
+        <h1 data-en="What we do with your data" data-sv="Vad vi gör med dina uppgifter">Vad vi gör med dina uppgifter</h1>
+        <p class="section-intro" data-en="The short version: this website sets no cookies, has no visitor statistics or advertising tracking, and sends us nothing until you choose to send it yourself. If you give us your name or phone number, here or in one of our Facebook ads, we use it only to answer you." data-sv="Kort sagt: webbplatsen sätter inga kakor, har ingen besöksstatistik eller annonsspårning och skickar ingenting till oss förrän du själv väljer att skicka. Ger du oss ditt namn eller telefonnummer, här eller i någon av våra Facebook-annonser, använder vi det bara för att svara dig.">Kort sagt: webbplatsen sätter inga kakor, har ingen besöksstatistik eller annonsspårning och skickar ingenting till oss förrän du själv väljer att skicka. Ger du oss ditt namn eller telefonnummer, här eller i någon av våra Facebook-annonser, använder vi det bara för att svara dig.</p>
+        <p class="hero-footnote" data-en="Last updated 27 December 2026." data-sv="Senast uppdaterad 27 december 2026.">Senast uppdaterad 27 december 2026.</p>
+      </section>
+      <section class="section policy">
+        <h2 data-en="Who is responsible" data-sv="Vem som är ansvarig">Vem som är ansvarig</h2>
+        <p class="muted" data-en="Ktronics AB, org.nr 559469-3508, Katrineholm, Sweden, is the controller of the personal data described on this page. Questions go to &lt;a href=&quot;mailto:ktronicsdev@gmail.com&quot;&gt;ktronicsdev@gmail.com&lt;/a&gt; or &lt;a href=&quot;tel:+46721819572&quot;&gt;+46&amp;nbsp;72&amp;nbsp;181&amp;nbsp;9572&lt;/a&gt;." data-sv="Ktronics AB, org.nr 559469-3508, Katrineholm, är personuppgiftsansvarig för de uppgifter som beskrivs på den här sidan. Frågor skickar du till &lt;a href=&quot;mailto:ktronicsdev@gmail.com&quot;&gt;ktronicsdev@gmail.com&lt;/a&gt; eller ringer &lt;a href=&quot;tel:+46721819572&quot;&gt;+46&amp;nbsp;72&amp;nbsp;181&amp;nbsp;9572&lt;/a&gt;.">Ktronics AB, org.nr 559469-3508, Katrineholm, är personuppgiftsansvarig för de uppgifter som beskrivs på den här sidan. Frågor skickar du till <a href="mailto:ktronicsdev@gmail.com">ktronicsdev@gmail.com</a> eller ringer <a href="tel:+46721819572">+46&nbsp;72&nbsp;181&nbsp;9572</a>.</p>
+      </section>
+      <section class="section policy">
+        <h2 data-en="This website" data-sv="Den här webbplatsen">Den här webbplatsen</h2>
+        <p class="muted" data-en="ktronics.se has no visitor statistics, no advertising pixels, no cookies and no embedded content from other companies. It loads nothing from outside services, not even fonts." data-sv="ktronics.se har ingen besöksstatistik, inga annonspixlar, inga kakor och inget inbäddat innehåll från andra företag. Den hämtar ingenting från externa tjänster, inte ens typsnitt.">ktronics.se har ingen besöksstatistik, inga annonspixlar, inga kakor och inget inbäddat innehåll från andra företag. Den hämtar ingenting från externa tjänster, inte ens typsnitt.</p>
+        <p class="muted" data-en="The only thing it stores is your language choice. When you press EN or SV, your browser saves the choice in its own local storage, under the name &lt;code&gt;ktronics-lang&lt;/code&gt;, so the next page opens in the same language. It never leaves your browser, and you can delete it in the browser&#x27;s settings. That is why there is no cookie banner: there is nothing to ask you to accept." data-sv="Det enda som sparas är ditt språkval. När du trycker på EN eller SV sparar din webbläsare valet i sin egen lokala lagring, under namnet &lt;code&gt;ktronics-lang&lt;/code&gt;, så att nästa sida öppnas på samma språk. Det lämnar aldrig din webbläsare, och du kan radera det i webbläsarens inställningar. Därför finns ingen cookiebanner: det finns inget att be dig godkänna.">Det enda som sparas är ditt språkval. När du trycker på EN eller SV sparar din webbläsare valet i sin egen lokala lagring, under namnet <code>ktronics-lang</code>, så att nästa sida öppnas på samma språk. Det lämnar aldrig din webbläsare, och du kan radera det i webbläsarens inställningar. Därför finns ingen cookiebanner: det finns inget att be dig godkänna.</p>
+      </section>
+      <section class="section policy">
+        <h2 data-en="Hosting" data-sv="Webbhotell">Webbhotell</h2>
+        <p class="muted" data-en="The site is hosted on GitHub Pages. GitHub logs the IP address of every visit for security reasons, under GitHub&#x27;s own privacy statement. We do not receive those logs." data-sv="Webbplatsen ligger på GitHub Pages. GitHub loggar IP-adressen vid varje besök av säkerhetsskäl, enligt GitHubs egen integritetspolicy. Vi får inte ta del av de loggarna.">Webbplatsen ligger på GitHub Pages. GitHub loggar IP-adressen vid varje besök av säkerhetsskäl, enligt GitHubs egen integritetspolicy. Vi får inte ta del av de loggarna.</p>
+      </section>
+      <section class="section policy">
+        <h2 data-en="The home energy brief and the contact buttons" data-sv="Energikollen och kontaktknapparna">Energikollen och kontaktknapparna</h2>
+        <p class="muted" data-en="The &lt;a href=&quot;/brief/&quot;&gt;home energy brief&lt;/a&gt; asks about your house, its heating, solar panels, battery, electric car, electricity contract and yearly use, the energy apps you use and what matters most to you. If you want us to get back to you, it also asks for your name, town and a phone number or email address." data-sv="&lt;a href=&quot;/brief/&quot;&gt;Energikollen för huset&lt;/a&gt; frågar om ditt hus, uppvärmning, solceller, batteri, elbil, elavtal och årliga elförbrukning, vilka energiappar du använder och vad som är viktigast för dig. Vill du att vi hör av oss frågar den också efter ditt namn, din ort och ett telefonnummer eller en e-postadress."><a href="/brief/">Energikollen för huset</a> frågar om ditt hus, uppvärmning, solceller, batteri, elbil, elavtal och årliga elförbrukning, vilka energiappar du använder och vad som är viktigast för dig. Vill du att vi hör av oss frågar den också efter ditt namn, din ort och ett telefonnummer eller en e-postadress.</p>
+        <p class="muted" data-en="All of it stays in your browser. Nothing is sent until you press “Send by email” or “Send on WhatsApp”. That opens your own email app or WhatsApp with the text written in, and you decide whether to send it. “Copy” puts the text on your clipboard and sends nothing. The WhatsApp, phone and email links elsewhere on the site work the same way: they open your own app, and the site keeps no copy." data-sv="Allt stannar i din webbläsare. Ingenting skickas förrän du trycker på ”Skicka med e-post” eller ”Skicka på WhatsApp”. Då öppnas ditt eget e-postprogram eller WhatsApp med texten ifylld, och du bestämmer själv om du vill skicka. ”Kopiera” lägger texten i urklipp och skickar ingenting. Länkarna till WhatsApp, telefon och e-post på resten av webbplatsen fungerar likadant: de öppnar din egen app och webbplatsen sparar ingen kopia.">Allt stannar i din webbläsare. Ingenting skickas förrän du trycker på ”Skicka med e-post” eller ”Skicka på WhatsApp”. Då öppnas ditt eget e-postprogram eller WhatsApp med texten ifylld, och du bestämmer själv om du vill skicka. ”Kopiera” lägger texten i urklipp och skickar ingenting. Länkarna till WhatsApp, telefon och e-post på resten av webbplatsen fungerar likadant: de öppnar din egen app och webbplatsen sparar ingen kopia.</p>
+      </section>
+      <section class="section policy">
+        <h2 data-en="Facebook ads and our Facebook page" data-sv="Facebook-annonser och vår Facebooksida">Facebook-annonser och vår Facebooksida</h2>
+        <p class="muted" data-en="When one of our Facebook ads opens a short form or a Messenger chat, it asks for your name and mobile number so that we can call you. Facebook may fill in what is already in your profile; you can change it, and nothing reaches us until you press send. We then receive what you sent, the time, and which ad it came from." data-sv="När någon av våra Facebook-annonser öppnar ett kort formulär eller en chatt i Messenger frågar den efter ditt namn och mobilnummer så att vi kan ringa dig. Facebook kan fylla i det som redan finns i din profil; du kan ändra det, och ingenting når oss förrän du trycker på skicka. Vi får då det du skickade, tidpunkten och vilken annons det kom från.">När någon av våra Facebook-annonser öppnar ett kort formulär eller en chatt i Messenger frågar den efter ditt namn och mobilnummer så att vi kan ringa dig. Facebook kan fylla i det som redan finns i din profil; du kan ändra det, och ingenting når oss förrän du trycker på skicka. Vi får då det du skickade, tidpunkten och vilken annons det kom från.</p>
+        <p class="muted" data-en="If you write to our Facebook page, we see your Facebook name and your messages. For the page statistics Facebook shows us (Page Insights), Meta and Ktronics AB are joint controllers, and Meta handles requests about that data." data-sv="Skriver du till vår Facebooksida ser vi ditt namn på Facebook och dina meddelanden. För sidstatistiken som Facebook visar oss (Page Insights) är Meta och Ktronics AB gemensamt personuppgiftsansvariga, och Meta hanterar frågor om de uppgifterna.">Skriver du till vår Facebooksida ser vi ditt namn på Facebook och dina meddelanden. För sidstatistiken som Facebook visar oss (Page Insights) är Meta och Ktronics AB gemensamt personuppgiftsansvariga, och Meta hanterar frågor om de uppgifterna.</p>
+      </section>
+      <section class="section policy">
+        <h2 data-en="What we use it for, and on what grounds" data-sv="Vad vi använder uppgifterna till och med vilken rätt">Vad vi använder uppgifterna till och med vilken rätt</h2>
+        <p class="muted" data-en="We use what you send only to answer you: to call or write back, plan a visit and send a quote. The legal basis is that you asked us to contact you, a step before a possible agreement (GDPR article 6.1 b). If you become a customer, the agreement is the basis, and the Swedish Bookkeeping Act requires us to keep invoices and accounting records. We do not sell your data, send newsletters or pass your data to anyone outside Ktronics AB, apart from the services named below where it is stored." data-sv="Vi använder det du skickar bara för att svara dig: ringa eller skriva tillbaka, planera ett besök och skicka en offert. Den rättsliga grunden är att du har bett oss kontakta dig, en åtgärd inför ett eventuellt avtal (artikel 6.1 b i dataskyddsförordningen, GDPR). Blir du kund är avtalet grunden, och bokföringslagen kräver att vi sparar fakturor och räkenskapsinformation. Vi säljer inte dina uppgifter, skickar inga nyhetsbrev och lämnar inte ut uppgifterna till någon utanför Ktronics AB, utöver tjänsterna nedan där de lagras.">Vi använder det du skickar bara för att svara dig: ringa eller skriva tillbaka, planera ett besök och skicka en offert. Den rättsliga grunden är att du har bett oss kontakta dig, en åtgärd inför ett eventuellt avtal (artikel 6.1 b i dataskyddsförordningen, GDPR). Blir du kund är avtalet grunden, och bokföringslagen kräver att vi sparar fakturor och räkenskapsinformation. Vi säljer inte dina uppgifter, skickar inga nyhetsbrev och lämnar inte ut uppgifterna till någon utanför Ktronics AB, utöver tjänsterna nedan där de lagras.</p>
+      </section>
+      <section class="section policy">
+        <h2 data-en="Where it is kept" data-sv="Var uppgifterna lagras">Var uppgifterna lagras</h2>
+        <p class="muted" data-en="An enquiry stays where you sent it: in our email (Gmail, run by Google), in WhatsApp or Messenger (run by Meta) or, for Facebook ad forms, in Meta&#x27;s advertising tools. Google and Meta are US companies and transfer data to the US under the EU–US Data Privacy Framework." data-sv="En förfrågan finns kvar där du skickade den: i vår e-post (Gmail, som drivs av Google), i WhatsApp eller Messenger (som drivs av Meta) eller, för formulär i Facebook-annonser, i Metas annonsverktyg. Google och Meta är amerikanska företag och överför uppgifter till USA enligt dataskyddsramen mellan EU och USA (EU–US Data Privacy Framework).">En förfrågan finns kvar där du skickade den: i vår e-post (Gmail, som drivs av Google), i WhatsApp eller Messenger (som drivs av Meta) eller, för formulär i Facebook-annonser, i Metas annonsverktyg. Google och Meta är amerikanska företag och överför uppgifter till USA enligt dataskyddsramen mellan EU och USA (EU–US Data Privacy Framework).</p>
+      </section>
+      <section class="section policy">
+        <h2 data-en="How long we keep it" data-sv="Hur länge vi sparar uppgifterna">Hur länge vi sparar uppgifterna</h2>
+        <p class="muted" data-en="An enquiry that does not lead to an assignment is deleted within 12 months. If it does, the agreement, invoices and accounting records are kept for seven years, as the Swedish Bookkeeping Act (bokföringslagen) requires." data-sv="En förfrågan som inte leder till ett uppdrag raderas inom 12 månader. Leder den till ett uppdrag sparas avtal, fakturor och räkenskapsinformation i sju år, som bokföringslagen kräver.">En förfrågan som inte leder till ett uppdrag raderas inom 12 månader. Leder den till ett uppdrag sparas avtal, fakturor och räkenskapsinformation i sju år, som bokföringslagen kräver.</p>
+      </section>
+      <section class="section policy">
+        <h2 data-en="Your rights" data-sv="Dina rättigheter">Dina rättigheter</h2>
+        <p class="muted" data-en="You can ask what we hold about you, have it corrected or deleted, restrict how we use it, object to it, and get a copy to take elsewhere. Write to &lt;a href=&quot;mailto:ktronicsdev@gmail.com&quot;&gt;ktronicsdev@gmail.com&lt;/a&gt; and we answer within a month. If you think we handle your data wrongly, you can complain to the Swedish Authority for Privacy Protection (Integritetsskyddsmyndigheten, IMY) at &lt;a href=&quot;https://www.imy.se/&quot; rel=&quot;noopener&quot;&gt;imy.se&lt;/a&gt;." data-sv="Du kan fråga vilka uppgifter vi har om dig, få dem rättade eller raderade, begränsa hur vi använder dem, invända mot behandlingen och få en kopia att ta med dig. Skriv till &lt;a href=&quot;mailto:ktronicsdev@gmail.com&quot;&gt;ktronicsdev@gmail.com&lt;/a&gt; så svarar vi inom en månad. Tycker du att vi hanterar dina uppgifter fel kan du klaga hos Integritetsskyddsmyndigheten (IMY) på &lt;a href=&quot;https://www.imy.se/&quot; rel=&quot;noopener&quot;&gt;imy.se&lt;/a&gt;.">Du kan fråga vilka uppgifter vi har om dig, få dem rättade eller raderade, begränsa hur vi använder dem, invända mot behandlingen och få en kopia att ta med dig. Skriv till <a href="mailto:ktronicsdev@gmail.com">ktronicsdev@gmail.com</a> så svarar vi inom en månad. Tycker du att vi hanterar dina uppgifter fel kan du klaga hos Integritetsskyddsmyndigheten (IMY) på <a href="https://www.imy.se/" rel="noopener">imy.se</a>.</p>
+        <p class="muted" data-en="This page describes the site and our ads as they are on 27 December 2026. When something changes that matters here, this page changes with it and the date at the top moves." data-sv="Sidan beskriver webbplatsen och våra annonser som de är den 27 december 2026. När något ändras som spelar roll här ändras sidan också, och datumet överst flyttas.">Sidan beskriver webbplatsen och våra annonser som de är den 27 december 2026. När något ändras som spelar roll här ändras sidan också, och datumet överst flyttas.</p>
+      </section>
+    </main>
+
+    <footer>
+      <span>© <span id="year"></span> Ktronics AB. <span data-en="All rights reserved." data-sv="Alla rättigheter förbehållna.">Alla rättigheter förbehållna.</span></span>
+      <a href="/privacy/" data-en="Privacy policy" data-sv="Integritetspolicy">Integritetspolicy</a>
+    </footer>
+  </div>
+  <script src="/assets/site.js"></script>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Integritetspolicy – Ktronics AB","url":"https://ktronics.se/privacy/","dateModified":"2026-12-27","publisher":{"@type":"Organization","name":"Ktronics AB","url":"https://ktronics.se/","vatID":"SE559469350801"}}</script>
+</body>
+</html>
