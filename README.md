@@ -8,6 +8,7 @@ This is the corporate website for Ktronics AB, an independent Swedish engineerin
 
 - Energy & battery solutions
 - Solar service agreement (Bas / Premium monthly plans, /services/solar-service-agreement/)
+- Training & workshops (one session 2,500 kr, six sessions 15,000 kr incl. VAT, /services/training/)
 - Power electronics & systems engineering
 - Software, cloud & integration
 - Embedded & hardware development

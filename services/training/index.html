@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <title data-en="Training &amp; workshops – Ktronics AB" data-sv="Kurser &amp; workshops – Ktronics AB">Kurser &amp; workshops – Ktronics AB</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Kurser och workshops i elektronik, lödning, micro:bit och solenergi för fritidsgårdar, skolor, föreningar och företag i Sörmland. Från 2 500 kr inklusive moms." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Kurser &amp; workshops i elektronik – Ktronics AB" />
+  <meta property="og:description" content="Kurser och workshops i elektronik, lödning, micro:bit och solenergi för fritidsgårdar, skolor, föreningar och företag i Sörmland. Från 2 500 kr inklusive moms." />
+  <meta property="og:url" content="https://ktronics.se/services/training/" />
+  <meta property="og:image" content="https://ktronics.se/services/training/og.png" />
+  <link rel="canonical" href="https://ktronics.se/services/training/" />
+  <meta name="author" content="Ktronics AB">
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --bg: #020617;
+      --text: #e5e7eb;
+      --card-bg: #020617;
+      --accent: #22c55e;
+      --border-subtle: #1f2937;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #0f172a 0, #020617 50%, #000 100%);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .page {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 8px 0 24px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-image {
+      height: 52px;
+      width: auto;
+      border-radius: 12px;
+      background: radial-gradient(circle at top, rgba(34,197,94,0.35), transparent 65%);
+      padding: 4px;
+      border: 1px solid rgba(148,163,184,0.2);
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.3rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .tagline {
+      font-size: 0.9rem;
+      color: #9ca3af;
+    }
+
+    .hero {
+      padding: 32px 0 28px;
+      display: grid;
+      grid-template-columns: minmax(0, 3.2fr) minmax(0, 2.2fr);
+      gap: 28px;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 3.2vw, 2.7rem);
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      color: #9ca3af;
+      margin-bottom: 16px;
+      max-width: 40rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.15);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 10px;
+      color: #a7f3d0;
+    }
+
+    .hero-subline {
+      font-size: 0.9rem;
+      color: #9ca3af;
+      margin-bottom: 16px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.1s, border-color 0.1s;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+      box-shadow: 0 14px 35px rgba(15, 118, 110, 0.55);
+    }
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 18px 45px rgba(15, 118, 110, 0.75);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: #e5e7eb;
+      border-color: #4b5563;
+    }
+    .btn-outline:hover {
+      background: #111827;
+      border-color: #6b7280;
+    }
+
+    .hero-footnote {
+      font-size: 0.8rem;
+      color: #6b7280;
+    }
+
+    .hero-card {
+      background: radial-gradient(circle at top left, rgba(34, 197, 94, 0.08), transparent 60%);
+      border-radius: 20px;
+      border: 1px solid var(--border-subtle);
+      padding: 18px 18px 16px;
+      font-size: 0.86rem;
+      color: #9ca3af;
+      box-shadow: 0 18px 45px rgba(15,23,42,0.9);
+    }
+
+    .hero-card h2 {
+      font-size: 1rem;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .pill {
+      font-size: 0.72rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid #1f2937;
+      background: rgba(15,23,42,0.9);
+      color: #9ca3af;
+    }
+
+    .section {
+      padding: 22px 0;
+      border-top: 1px solid #111827;
+      margin-top: 10px;
+    }
+
+    .section h2 {
+      font-size: 1.1rem;
+      margin-bottom: 12px;
+    }
+
+    .section-intro {
+      font-size: 0.9rem;
+      color: #9ca3af;
+      margin-bottom: 14px;
+      max-width: 40rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: linear-gradient(140deg, #020617, #020617);
+      border-radius: 16px;
+      padding: 14px 14px 16px;
+      border: 1px solid var(--border-subtle);
+      font-size: 0.9rem;
+    }
+
+    .card h3 {
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+    }
+
+    .muted {
+      color: #9ca3af;
+      font-size: 0.9rem;
+    }
+
+    .highlights {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .highlight-item {
+      font-size: 0.86rem;
+      color: #9ca3af;
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+
+    .highlight-bullet {
+      margin-top: 4px;
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    .contact-list {
+      list-style: none;
+      font-size: 0.9rem;
+    }
+    .contact-list li {
+      margin-bottom: 4px;
+    }
+
+    .email-cta {
+      margin-top: 24px;
+      padding: 28px;
+      background: linear-gradient(135deg, rgba(34, 197, 94, 0.15), rgba(15, 118, 110, 0.1));
+      border: 2px solid rgba(34, 197, 94, 0.4);
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 10px 40px rgba(15, 118, 110, 0.3);
+    }
+
+    .email-cta h2 {
+      font-size: 1.6rem;
+      margin-bottom: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--primary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .email-cta p {
+      color: #9ca3af;
+      margin-bottom: 18px;
+      font-size: 0.95rem;
+    }
+
+    footer {
+      border-top: 1px solid #111827;
+      margin-top: 24px;
+      padding-top: 14px;
+      font-size: 0.8rem;
+      color: #6b7280;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    @media (max-width: 840px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 720px) {
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+      }
+    }
+    </style>
+  <style>
+    body{min-height:100vh}
+    .tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+    .tier{position:relative;display:flex;flex-direction:column;padding:20px}
+    .tier.featured{border-color:rgba(34,197,94,.55);box-shadow:0 14px 40px rgba(15,118,110,.35)}
+    .tier h3{font-size:1.2rem;margin-bottom:4px}
+    .tier-flag{position:absolute;top:-11px;right:16px;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;background:var(--primary);color:#fff;border-radius:999px;padding:3px 10px}
+    .price{font-size:2.2rem;font-weight:700;color:var(--accent);line-height:1.1}
+    .price>span{font-size:1rem;font-weight:500;color:#9ca3af}
+    .price-note{font-size:.78rem;color:#6b7280;margin-bottom:10px}
+    .tier .btn{margin-top:auto;align-self:flex-start}
+    .checks{list-style:none;margin:12px 0 18px;font-size:.9rem}
+    .checks li{position:relative;padding-left:24px;margin-bottom:7px}
+    .checks li::before{content:"\2713";position:absolute;left:0;color:var(--accent);font-weight:700}
+    .hero-card .checks{margin:8px 0 10px}
+    .steps{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+    .steps li{counter-increment:s;position:relative;padding:14px 14px 14px 52px;border:1px solid var(--border-subtle);border-radius:16px}
+    .steps li::before{content:counter(s);position:absolute;left:14px;top:14px;width:26px;height:26px;border-radius:999px;background:rgba(34,197,94,.15);border:1px solid rgba(34,197,94,.4);color:#a7f3d0;display:flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:700}
+    .steps h3{font-size:.95rem;margin-bottom:4px}
+    .faq{border-bottom:1px solid var(--border-subtle);padding:12px 0}
+    .faq summary{cursor:pointer;font-weight:600}
+    .faq p{margin-top:8px;max-width:44rem}
+
+    .dd{position:relative;display:inline-block}
+    .dd-menu{display:none;position:absolute;top:100%;left:0;z-index:20;min-width:19rem;padding:8px;background:#020617;border:1px solid var(--border-subtle);border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.6)}
+    .dd-menu a{display:block;padding:7px 10px;border-radius:8px;border-bottom:0!important;white-space:nowrap}
+    .dd-menu a:hover{background:#0f172a;text-decoration:none}
+    .dd:hover .dd-menu,.dd:focus-within .dd-menu{display:block}
+    @media (hover:none) and (min-width:701px){.dd-menu{display:none!important}}
+    .topnav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:6px;font-size:.9rem}
+    .topnav a{color:var(--text);text-decoration:none;border-bottom:1px solid transparent}
+    .topnav a:hover,.topnav a[aria-current=page]{border-bottom-color:var(--primary)}
+    .lang{display:inline-flex;gap:6px;margin-left:6px}
+    .lang button{font:inherit;font-size:.75rem;background:none;color:var(--muted,#94a3b8);border:1px solid var(--border-subtle);border-radius:999px;padding:2px 10px;cursor:pointer}
+    .lang button[aria-pressed="true"]{color:var(--text);border-color:var(--primary)}
+    .menu-btn{display:none;background:none;border:1px solid var(--border-subtle);border-radius:8px;padding:8px 10px;cursor:pointer;margin-top:6px}
+    .menu-btn span{display:block;width:22px;height:2px;margin:4px 0;background:var(--text)}
+    @media (max-width:700px){.menu-btn{display:inline-block}.topnav{display:none;flex-direction:column;gap:0;margin-top:8px}.topnav.open{display:flex}.topnav>a,.topnav>.dd>a{display:block;padding:10px 0;border-bottom:1px solid var(--border-subtle)}.dd{display:block}.dd-menu{display:block!important;position:static;border:0;box-shadow:none;background:none;padding:0 0 0 14px;min-width:0}.dd-menu a{white-space:normal}.lang{padding-top:12px;margin-left:0}}
+  </style>
+  <link rel="stylesheet" href="/assets/theme.css" />
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="brand">
+        <img src="/assets/Ktronics.png" alt="Ktronics logo" class="logo-image" />
+        <div>
+          <div class="logo">Ktronics AB</div>
+          <div class="tagline" data-en="Electronics • Energy Systems • IT & Integration" data-sv="Elektronik • Energisystem • IT & integration">Elektronik • Energisystem • IT & integration</div>
+          <button class="menu-btn" type="button" aria-label="Meny" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button><nav class="topnav" id="nav" aria-label="Main"><a href="/" data-en="Home" data-sv="Hem">Hem</a><span class="dd"><a href="/services/" aria-current="page" data-en="Services" data-sv="Tjänster">Tjänster</a><span class="dd-menu"><a href="/services/energy-battery-solutions/" data-en="Energy &amp; battery solutions" data-sv="Energi- och batterilösningar">Energi- och batterilösningar</a><a href="/services/solar-service-agreement/" data-en="Solar service agreement" data-sv="Serviceavtal för solceller">Serviceavtal för solceller</a><a href="/services/training/" data-en="Training &amp; workshops" data-sv="Kurser &amp; workshops">Kurser &amp; workshops</a><a href="/services/power-electronics/" data-en="Power electronics &amp; systems engineering" data-sv="Kraftelektronik &amp; systemteknik">Kraftelektronik &amp; systemteknik</a><a href="/services/embedded-hardware/" data-en="Embedded &amp; hardware development" data-sv="Inbyggd &amp; hårdvaruutveckling">Inbyggd &amp; hårdvaruutveckling</a><a href="/services/software-cloud-integration/" data-en="Software, cloud &amp; integration" data-sv="Mjukvara, moln &amp; integration">Mjukvara, moln &amp; integration</a><a href="/services/it-consulting-operations/" data-en="IT consulting &amp; operations" data-sv="IT-konsulting &amp; drift">IT-konsulting &amp; drift</a><a href="/services/it-electronics-products/" data-en="IT &amp; electronics products" data-sv="IT- &amp; elektronikprodukter">IT- &amp; elektronikprodukter</a></span></span><a href="/brands/" data-en="Brands" data-sv="Varumärken">Varumärken</a><a href="/about/" data-en="About us" data-sv="Om oss">Om oss</a><a href="/contact/" data-en="Contact us" data-sv="Kontakt">Kontakt</a><span class="lang" role="group" aria-label="Language"><button type="button" id="b-en" aria-pressed="false">EN</button><button type="button" id="b-sv" aria-pressed="true">SV</button></span></nav>
+        </div>
+      </div>
+      <div class="tagline" data-en="Katrineholm, Sweden<br /> Org.nr: 559469-3508" data-sv="Katrineholm, Sverige<br /> Org.nr: 559469-3508">Katrineholm, Sverige<br /> Org.nr: 559469-3508</div>
+    </header>
+
+    <main>
+      <section class="hero" id="service">
+        <div>
+          <p class="tagline" data-en="&lt;a href=&quot;/services/&quot;&gt;Services&lt;/a&gt; › Training &amp;amp; workshops" data-sv="&lt;a href=&quot;/services/&quot;&gt;Tjänster&lt;/a&gt; › Kurser &amp;amp; workshops"><a href="/services/">Tjänster</a> › Kurser &amp; workshops</p>
+          <div class="badge" style="margin-top:12px" data-en="Training &amp;amp; workshops" data-sv="Kurser &amp;amp; workshops">Kurser &amp; workshops</div>
+          <h1 data-en="Build it yourself. Understand how it works." data-sv="Bygg själv. Förstå hur det fungerar.">Bygg själv. Förstå hur det fungerar.</h1>
+          <p data-en="Many youth centres and schools have soldering irons and kits, but nobody who knows electronics. We come to you with an engineer who leads the group from loose parts to something that lights up, sounds or moves." data-sv="Många fritidsgårdar och skolor har lödkolvar och byggsatser, men ingen som kan elektronik. Vi kommer till er med en ingenjör som leder gruppen från lösa delar till något som lyser, låter eller rör sig.">Många fritidsgårdar och skolor har lödkolvar och byggsatser, men ingen som kan elektronik. Vi kommer till er med en ingenjör som leder gruppen från lösa delar till något som lyser, låter eller rör sig.</p>
+          <div class="hero-actions"><span data-en="&lt;a class=&quot;btn btn-primary&quot; href=&quot;#priser&quot; rel=&quot;noopener&quot;&gt;See sessions and prices&lt;/a&gt;" data-sv="&lt;a class=&quot;btn btn-primary&quot; href=&quot;#priser&quot; rel=&quot;noopener&quot;&gt;Se upplägg och priser&lt;/a&gt;"><a class="btn btn-primary" href="#priser" rel="noopener">Se upplägg och priser</a></span><span data-en="&lt;a class=&quot;btn btn-outline&quot; href=&quot;https://wa.me/46721819572?text=Hello%20Ktronics%20AB%2C%20I%20would%20like%20to%20book%20a%20training%20session.&quot; rel=&quot;noopener&quot;&gt;Ask us on WhatsApp&lt;/a&gt;" data-sv="&lt;a class=&quot;btn btn-outline&quot; href=&quot;https://wa.me/46721819572?text=Hej%20Ktronics%20AB%2C%20jag%20vill%20boka%20en%20kurs%20eller%20workshop.&quot; rel=&quot;noopener&quot;&gt;Fråga oss på WhatsApp&lt;/a&gt;"><a class="btn btn-outline" href="https://wa.me/46721819572?text=Hej%20Ktronics%20AB%2C%20jag%20vill%20boka%20en%20kurs%20eller%20workshop." rel="noopener">Fråga oss på WhatsApp</a></span></div>
+        </div>
+        <aside class="hero-card">
+          <img src="/services/training/workshop.svg" width="1080" height="585" alt="Tre barn bygger elektronik tillsammans" style="display:block;width:100%;height:auto;margin-bottom:12px" />
+          <h2 data-en="What you get" data-sv="Det här ingår">Det här ingår</h2>
+          <ul class="checks"><li data-en="An electronics engineer who leads the session" data-sv="En elektronikingenjör som leder passet">En elektronikingenjör som leder passet</li><li data-en="Planning for your group&#x27;s age and level" data-sv="Planering efter gruppens ålder och nivå">Planering efter gruppens ålder och nivå</li><li data-en="Step-by-step build guides with pictures" data-sv="Byggbeskrivningar steg för steg med bilder">Byggbeskrivningar steg för steg med bilder</li><li data-en="Help with choosing kits and tools" data-sv="Hjälp att välja byggsatser och verktyg">Hjälp att välja byggsatser och verktyg</li></ul>
+          <p class="hero-footnote" data-en="For youth centres, schools, associations and companies." data-sv="För fritidsgårdar, skolor, föreningar och företag.">För fritidsgårdar, skolor, föreningar och företag.</p>
+        </aside>
+      </section>
+
+      <section class="section">
+        <h2 data-en="Choose a subject" data-sv="Välj ämne">Välj ämne</h2>
+        <div class="grid"><div class="card"><h3 data-en="Electronics and soldering" data-sv="Elektronik och lödning">Elektronik och lödning</h3><p class="muted" data-en="Solder a small kit, such as a door alarm, a melody box or a running light, and learn what each part does." data-sv="Löd en liten byggsats, till exempel ett dörrlarm, en melodidosa eller ett rinnande ljus, och lär dig vad varje del gör.">Löd en liten byggsats, till exempel ett dörrlarm, en melodidosa eller ett rinnande ljus, och lär dig vad varje del gör.</p></div><div class="card"><h3 data-en="Programming with micro:bit" data-sv="Programmering med micro:bit">Programmering med micro:bit</h3><p class="muted" data-en="Write code that controls lights, sensors and a small robot car. No experience needed." data-sv="Skriv kod som styr lampor, sensorer och en liten robotbil. Inga förkunskaper behövs.">Skriv kod som styr lampor, sensorer och en liten robotbil. Inga förkunskaper behövs.</p></div><div class="card"><h3 data-en="Solar, batteries and energy" data-sv="Solenergi, batterier och energi">Solenergi, batterier och energi</h3><p class="muted" data-en="How solar panels, inverters and batteries work together, and how to read what the system is telling you. For adults and older pupils." data-sv="Hur solceller, växelriktare och batterier arbetar ihop, och hur man läser vad anläggningen visar. För vuxna och äldre elever.">Hur solceller, växelriktare och batterier arbetar ihop, och hur man läser vad anläggningen visar. För vuxna och äldre elever.</p></div></div>
+      </section>
+
+      <section class="section" id="priser">
+        <h2 data-en="Sessions and prices" data-sv="Upplägg och priser">Upplägg och priser</h2>
+        <p class="section-intro" data-en="Prices are per group, VAT included. Kits are added at our cost price." data-sv="Priserna gäller per grupp, inklusive moms. Byggsatser tillkommer till självkostnadspris.">Priserna gäller per grupp, inklusive moms. Byggsatser tillkommer till självkostnadspris.</p>
+        <div class="tiers">
+          <div class="card tier"><h3 data-en="One session" data-sv="Ett tillfälle">Ett tillfälle</h3><p class="price" data-en="2,500 kr" data-sv="2 500 kr">2 500 kr</p><p class="price-note" data-en="VAT included, kits extra" data-sv="inklusive moms, byggsatser tillkommer">inklusive moms, byggsatser tillkommer</p><p class="muted" data-en="A good way to try it out." data-sv="Ett bra sätt att prova.">Ett bra sätt att prova.</p><ul class="checks"><li data-en="2 hours at your place" data-sv="2 timmar hos er">2 timmar hos er</li><li data-en="Up to 10 participants" data-sv="Upp till 10 deltagare">Upp till 10 deltagare</li><li data-en="One finished build to take home" data-sv="Ett färdigt bygge att ta med hem">Ett färdigt bygge att ta med hem</li></ul><span data-en="&lt;a class=&quot;btn btn-primary&quot; href=&quot;https://wa.me/46721819572?text=Hello%20Ktronics%20AB%2C%20I%20would%20like%20to%20book%20one%20training%20session.&quot; rel=&quot;noopener&quot;&gt;Book one session&lt;/a&gt;" data-sv="&lt;a class=&quot;btn btn-primary&quot; href=&quot;https://wa.me/46721819572?text=Hej%20Ktronics%20AB%2C%20jag%20vill%20boka%20ett%20kurstillf%C3%A4lle.&quot; rel=&quot;noopener&quot;&gt;Boka ett tillfälle&lt;/a&gt;"><a class="btn btn-primary" href="https://wa.me/46721819572?text=Hej%20Ktronics%20AB%2C%20jag%20vill%20boka%20ett%20kurstillf%C3%A4lle." rel="noopener">Boka ett tillfälle</a></span></div>
+          <div class="card tier featured"><span class="tier-flag" data-en="Learn the most" data-sv="Lär er mest">Lär er mest</span><h3 data-en="Course, 6 sessions" data-sv="Kurs, 6 tillfällen">Kurs, 6 tillfällen</h3><p class="price" data-en="15,000 kr" data-sv="15 000 kr">15 000 kr</p><p class="price-note" data-en="VAT included, kits extra" data-sv="inklusive moms, byggsatser tillkommer">inklusive moms, byggsatser tillkommer</p><p class="muted" data-en="For groups that want to get good at it." data-sv="För grupper som vill lära sig på riktigt.">För grupper som vill lära sig på riktigt.</p><ul class="checks"><li data-en="6 sessions of 2 hours" data-sv="6 tillfällen à 2 timmar">6 tillfällen à 2 timmar</li><li data-en="Up to 10 participants, the same group each time" data-sv="Upp till 10 deltagare, samma grupp varje gång">Upp till 10 deltagare, samma grupp varje gång</li><li data-en="From the first circuit to a project of their own" data-sv="Från första kretsen till ett eget projekt">Från första kretsen till ett eget projekt</li></ul><span data-en="&lt;a class=&quot;btn btn-primary&quot; href=&quot;https://wa.me/46721819572?text=Hello%20Ktronics%20AB%2C%20I%20would%20like%20to%20book%20a%206-session%20course.&quot; rel=&quot;noopener&quot;&gt;Book a course&lt;/a&gt;" data-sv="&lt;a class=&quot;btn btn-primary&quot; href=&quot;https://wa.me/46721819572?text=Hej%20Ktronics%20AB%2C%20jag%20vill%20boka%20en%20kurs%20med%206%20tillf%C3%A4llen.&quot; rel=&quot;noopener&quot;&gt;Boka en kurs&lt;/a&gt;"><a class="btn btn-primary" href="https://wa.me/46721819572?text=Hej%20Ktronics%20AB%2C%20jag%20vill%20boka%20en%20kurs%20med%206%20tillf%C3%A4llen." rel="noopener">Boka en kurs</a></span></div>
+        </div>
+        <p class="muted" style="margin-top:14px" data-en="Larger group, a full day or training for your staff? Ask us for a quote. Travel is included in Katrineholm and quoted separately elsewhere." data-sv="Större grupp, heldag eller utbildning för personalen? Be om en offert. Resan ingår i Katrineholm. För andra orter får ni ett pris i offerten.">Större grupp, heldag eller utbildning för personalen? Be om en offert. Resan ingår i Katrineholm. För andra orter får ni ett pris i offerten.</p>
+      </section>
+
+      <section class="section">
+        <h2 data-en="How it works" data-sv="Så går det till">Så går det till</h2>
+        <ol class="steps"><li><h3 data-en="Get in touch" data-sv="Hör av er">Hör av er</h3><p class="muted" data-en="Tell us about the group: age, number of people and what tools you have." data-sv="Berätta om gruppen: ålder, antal och vilka verktyg ni har.">Berätta om gruppen: ålder, antal och vilka verktyg ni har.</p></li><li><h3 data-en="We suggest a plan" data-sv="Vi föreslår ett upplägg">Vi föreslår ett upplägg</h3><p class="muted" data-en="You get a proposal with subject, kit, date and total price before you decide." data-sv="Ni får ett förslag med ämne, byggsats, datum och totalpris innan ni bestämmer er.">Ni får ett förslag med ämne, byggsats, datum och totalpris innan ni bestämmer er.</p></li><li><h3 data-en="We build together" data-sv="Vi bygger tillsammans">Vi bygger tillsammans</h3><p class="muted" data-en="We come to you and lead the session. You get one invoice afterwards." data-sv="Vi kommer till er och leder passet. Ni får en faktura efteråt.">Vi kommer till er och leder passet. Ni får en faktura efteråt.</p></li></ol>
+      </section>
+
+      <section class="section">
+        <h2 data-en="Common questions" data-sv="Vanliga frågor">Vanliga frågor</h2>
+        <details class="faq"><summary data-en="What age is it for?" data-sv="Vilken ålder passar det för?">Vilken ålder passar det för?</summary><p class="muted" data-en="From 10 years up to adults. For children and teenagers, a member of your staff needs to be in the room the whole time." data-sv="Från 10 år upp till vuxna. När deltagarna är barn eller ungdomar behöver någon ur er personal vara med i rummet hela tiden.">Från 10 år upp till vuxna. När deltagarna är barn eller ungdomar behöver någon ur er personal vara med i rummet hela tiden.</p></details>
+        <details class="faq"><summary data-en="What language are the sessions in?" data-sv="Vilket språk hålls kursen på?">Vilket språk hålls kursen på?</summary><p class="muted" data-en="The course leader speaks simple English, and the build guides are mostly pictures. If your group needs Swedish, tell us when you book and we will plan for it." data-sv="Kursledaren talar enkel engelska, och byggbeskrivningarna består mest av bilder. Behöver gruppen svenska säger ni till när ni bokar, så planerar vi för det.">Kursledaren talar enkel engelska, och byggbeskrivningarna består mest av bilder. Behöver gruppen svenska säger ni till när ni bokar, så planerar vi för det.</p></details>
+        <details class="faq"><summary data-en="Do we need our own tools?" data-sv="Behöver vi egna verktyg?">Behöver vi egna verktyg?</summary><p class="muted" data-en="If you have soldering irons, we use them. If not, we agree on tools before you book." data-sv="Har ni lödkolvar använder vi dem. Annars kommer vi överens om verktyg innan ni bokar.">Har ni lödkolvar använder vi dem. Annars kommer vi överens om verktyg innan ni bokar.</p></details>
+        <details class="faq"><summary data-en="Who leads the sessions?" data-sv="Vem leder kursen?">Vem leder kursen?</summary><p class="muted" data-en="Gayan Kandaudage, founder of Ktronics AB, with an M.Sc. in Electronics and an M.Sc. in Computer Science. Before the first session with children the course leader shows an extract from the police record." data-sv="Gayan Kandaudage, grundare av Ktronics AB, civilingenjör i elektronik och civilingenjör i datavetenskap. Före första passet med barn visar kursledaren utdrag ur belastningsregistret.">Gayan Kandaudage, grundare av Ktronics AB, civilingenjör i elektronik och civilingenjör i datavetenskap. Före första passet med barn visar kursledaren utdrag ur belastningsregistret.</p></details>
+        <details class="faq"><summary data-en="Where do you hold sessions?" data-sv="Var håller ni kurser?">Var håller ni kurser?</summary><p class="muted" data-en="At your place, in Katrineholm and the rest of Sörmland." data-sv="Hos er, i Katrineholm och övriga Sörmland.">Hos er, i Katrineholm och övriga Sörmland.</p></details>
+      </section>
+
+      <div class="email-cta">
+        <h2 data-en="Want to book a session?" data-sv="Vill ni boka?">Vill ni boka?</h2>
+        <p data-en="Message us or call &lt;a href=&quot;tel:+46721819572&quot;&gt;+46 72 181 9572&lt;/a&gt; and tell us about your group." data-sv="Skriv till oss eller ring &lt;a href=&quot;tel:+46721819572&quot;&gt;072-181 95 72&lt;/a&gt; och berätta om er grupp.">Skriv till oss eller ring <a href="tel:+46721819572">072-181 95 72</a> och berätta om er grupp.</p>
+        <div class="hero-actions" style="justify-content:center"><span data-en="&lt;a class=&quot;btn btn-primary&quot; href=&quot;https://wa.me/46721819572?text=Hello%20Ktronics%20AB%2C%20I%20would%20like%20to%20book%20a%20training%20session.&quot; rel=&quot;noopener&quot;&gt;Message us on WhatsApp&lt;/a&gt;" data-sv="&lt;a class=&quot;btn btn-primary&quot; href=&quot;https://wa.me/46721819572?text=Hej%20Ktronics%20AB%2C%20jag%20vill%20boka%20en%20kurs%20eller%20workshop.&quot; rel=&quot;noopener&quot;&gt;Skriv på WhatsApp&lt;/a&gt;"><a class="btn btn-primary" href="https://wa.me/46721819572?text=Hej%20Ktronics%20AB%2C%20jag%20vill%20boka%20en%20kurs%20eller%20workshop." rel="noopener">Skriv på WhatsApp</a></span><span data-en="&lt;a class=&quot;btn btn-outline&quot; href=&quot;mailto:ktronicsdev@gmail.com?subject=Training%20session&quot; rel=&quot;noopener&quot;&gt;Send an email&lt;/a&gt;" data-sv="&lt;a class=&quot;btn btn-outline&quot; href=&quot;mailto:ktronicsdev@gmail.com?subject=Kurs%20eller%20workshop&quot; rel=&quot;noopener&quot;&gt;Skicka e-post&lt;/a&gt;"><a class="btn btn-outline" href="mailto:ktronicsdev@gmail.com?subject=Kurs%20eller%20workshop" rel="noopener">Skicka e-post</a></span></div>
+      </div>
+      <p style="margin-top:20px" data-en="&lt;a href=&quot;/services/embedded-hardware/&quot;&gt;Embedded &amp;amp; hardware development&lt;/a&gt; · &lt;a href=&quot;/services/&quot;&gt;All services&lt;/a&gt;" data-sv="&lt;a href=&quot;/services/embedded-hardware/&quot;&gt;Inbyggd &amp;amp; hårdvaruutveckling&lt;/a&gt; · &lt;a href=&quot;/services/&quot;&gt;Alla tjänster&lt;/a&gt;"><a href="/services/embedded-hardware/">Inbyggd &amp; hårdvaruutveckling</a> · <a href="/services/">Alla tjänster</a></p>
+    </main>
+
+    <footer>
+      <span>© <span id="year"></span> Ktronics AB. <span data-en="All rights reserved." data-sv="Alla rättigheter förbehållna.">Alla rättigheter förbehållna.</span></span>
+      <a href="/privacy/" data-en="Privacy policy" data-sv="Integritetspolicy">Integritetspolicy</a>
+    </footer>
+  </div>
+  <script src="/assets/site.js"></script>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Kurser och workshops i elektronik", "alternateName": "Electronics training and workshops", "serviceType": "Electronics training", "url": "https://ktronics.se/services/training/", "areaServed": {"@type": "AdministrativeArea", "name": "Södermanlands län"}, "provider": {"@type": "Organization", "name": "Ktronics AB", "url": "https://ktronics.se/", "telephone": "+46721819572", "email": "ktronicsdev@gmail.com", "vatID": "SE559469350801", "address": {"@type": "PostalAddress", "addressLocality": "Katrineholm", "addressCountry": "SE"}}, "offers": [{"@type": "Offer", "name": "Ett tillfälle, 2 timmar", "price": "2500", "priceCurrency": "SEK", "priceSpecification": {"@type": "PriceSpecification", "price": "2500", "priceCurrency": "SEK", "valueAddedTaxIncluded": true}}, {"@type": "Offer", "name": "Kurs, 6 tillfällen", "price": "15000", "priceCurrency": "SEK", "priceSpecification": {"@type": "PriceSpecification", "price": "15000", "priceCurrency": "SEK", "valueAddedTaxIncluded": true}}]}</script>
+</body>
+</html>

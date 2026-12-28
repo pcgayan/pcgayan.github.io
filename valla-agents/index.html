@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8" />
+<title>Valla Agents: knäck koden utan AI – Ktronics AB</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Ett gratis kodknäckaruppdrag för barn 9–13 år. Hacka Nordpolens dator i en riktig terminal, knäck tre lås och öppna Tomtens kassaskåp. Ingen AI, bara hjärna. Spela direkt i webbläsaren." />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Valla Agents: knäck koden utan AI" />
+<meta property="og:description" content="Gratis kodknäckaruppdrag för barn 9–13 år. Spela direkt i webbläsaren, inget konto behövs." />
+<meta property="og:url" content="https://ktronics.se/valla-agents/" />
+<meta property="og:image" content="https://ktronics.se/valla-agents/og.png" />
+<link rel="canonical" href="https://ktronics.se/valla-agents/" />
+<link rel="icon" href="../assets/Ktronics.png" />
+<meta name="author" content="Ktronics AB">
+<style>
+  /* colours from ktronics.se (assets/theme.css). System fonts only: the site loads nothing from other servers. */
+  :root { --blue:#2ea1db; --primary:#1877ad; --orange:#f7a72e; --orange-dk:#8a5200; --bg:#f6f9fc; --text:#1b2b3a; --muted:#51606f;
+          --border:#e2ebf3; --blue-tint:#eaf5fc; --orange-tint:#fef4e7; --term:#0b1f30 }
+  * { box-sizing:border-box }
+  html { background:var(--bg) }
+  body { margin:0; font:17px/1.6 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif; color:var(--text); min-height:100vh;
+    background:radial-gradient(900px 420px at 0% 0%,rgba(247,167,46,.12),transparent 70%),radial-gradient(900px 480px at 100% 0%,rgba(46,161,219,.15),transparent 70%),var(--bg); background-repeat:no-repeat }
+  body::before { content:""; display:block; height:6px; background:linear-gradient(90deg,var(--orange) 0 28%,var(--blue) 28% 100%) }
+  h1,h2,h3 { font-family:ui-rounded,'Segoe UI Variable Display','Segoe UI',system-ui,sans-serif; font-weight:800; line-height:1.12; margin:0 }
+  a { color:var(--primary) }
+  code,kbd,.mono { font-family:ui-monospace,'Cascadia Mono',Consolas,Menlo,monospace }
+  code { background:var(--blue-tint); color:var(--primary); border-radius:6px; padding:1px 6px; font-weight:700; font-size:.92em }
+  body.sv .en, body.en .sv { display:none !important }
+  .wrap { max-width:1000px; margin:0 auto; padding:0 18px }
+  #snow { position:fixed; inset:0; z-index:0; pointer-events:none }
+  main, .top, footer { position:relative; z-index:1 }
+
+  .top { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 18px; max-width:1000px; margin:0 auto }
+  .brand { display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--text); font-weight:800 }
+  .brand img { width:38px; height:38px; border-radius:8px }
+  .brand small { display:block; color:var(--muted); font-weight:600; font-size:12.5px }
+  .lang { display:flex; gap:6px }
+  .lang button { all:unset; cursor:pointer; padding:3px 13px; font-weight:800; font-size:14px; color:var(--muted); background:#fff; border:2px solid #cbd8e3; border-radius:30px }
+  .lang button[aria-pressed="true"] { color:var(--text); border-color:var(--primary); background:var(--blue-tint) }
+
+  /* hero */
+  .hero { display:grid; grid-template-columns:160px 1fr 160px; gap:12px; align-items:end; text-align:center; padding:18px 0 6px }
+  .hero .badge { display:inline-block; background:var(--orange-tint); border:1px solid rgba(247,167,46,.6); color:var(--orange-dk); font-weight:800; letter-spacing:.12em; font-size:12.5px; border-radius:30px; padding:3px 14px }
+  .hero h1 { font-size:clamp(34px,6vw,58px); margin-top:10px }
+  .hero h1 span { color:var(--primary) }
+  .hero p { color:var(--muted); font-size:18.5px; max-width:560px; margin:10px auto 16px }
+  .btns { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-bottom:6px }
+  .btn { display:inline-block; text-decoration:none; font-weight:800; border-radius:40px; padding:10px 24px; font-size:17px; cursor:pointer; border:2px solid transparent }
+  .btn-primary { background:var(--orange); color:var(--text); box-shadow:0 8px 22px rgba(247,167,46,.35) }
+  .btn-primary:hover { background:#f59e1b }
+  .btn-outline { background:#fff; color:var(--primary); border-color:var(--primary) }
+  .btn-outline:hover { background:var(--blue-tint) }
+  .btn-blue { background:var(--primary); color:#fff; box-shadow:0 8px 22px rgba(24,119,173,.3) }
+  .hero-kid { position:relative }
+  .hero-kid svg { width:100%; height:auto; display:block }
+  .bubble { position:absolute; top:-4px; left:0; transform:rotate(-4deg); white-space:nowrap; background:#fff; border:2px solid var(--text); border-radius:14px; padding:1px 10px; font-weight:800; font-size:14.5px; box-shadow:0 3px 0 var(--text) }
+  .hero-kid.r .bubble { left:auto; right:0; transform:rotate(4deg) }
+  .bubble::after { content:""; position:absolute; left:50%; bottom:-8px; width:11px; height:11px; background:#fff; border-right:2px solid var(--text); border-bottom:2px solid var(--text); transform:translateX(-50%) rotate(45deg) }
+  .kid .body { animation:bob 2.4s ease-in-out infinite; transform-box:fill-box; transform-origin:bottom center }
+  .kid.k2 .body { animation-delay:-1.2s }
+  .kid .blink { animation:blink 4.2s infinite; transform-box:fill-box; transform-origin:center }
+  .kid .mag { animation:wig 2.8s ease-in-out infinite; transform-box:fill-box; transform-origin:0% 100% }
+  @keyframes bob { 50% { transform:translateY(-6px) } }
+  @keyframes blink { 0%,92%,100% { transform:scaleY(1) } 95% { transform:scaleY(.1) } }
+  @keyframes wig { 50% { transform:rotate(-12deg) } }
+  .kid.jump .body { animation:jump .5s ease-out 3 }
+  @keyframes jump { 40% { transform:translateY(-34px) } }
+
+  section.card { background:#fff; border:1px solid var(--border); border-radius:22px; box-shadow:0 10px 30px rgba(27,43,58,.07); padding:20px 22px; margin:22px 0 }
+  .card h2 { font-size:clamp(25px,3.6vw,32px) }
+  .card .kick { display:inline-block; font-weight:800; letter-spacing:.12em; font-size:12.5px; color:var(--primary); background:var(--blue-tint); border-radius:20px; padding:1px 12px; margin-bottom:6px }
+  .muted { color:var(--muted) }
+  .how { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:12px }
+  .how div { background:var(--bg); border:1px solid var(--border); border-top:5px solid var(--c); border-radius:16px; padding:12px 14px }
+  .how b { display:block; font-size:18px }
+  .how span { font-size:15px; color:var(--muted) }
+
+  /* the terminal */
+  .term-head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin:8px 0 10px }
+  .agentid { font-weight:800; font-size:14px; background:var(--orange-tint); border:1px solid rgba(247,167,46,.6); color:var(--orange-dk); border-radius:20px; padding:2px 12px }
+  .term { background:var(--primary); border-radius:16px; padding:10px; box-shadow:0 14px 34px rgba(24,119,173,.25) }
+  .term .bar { display:flex; gap:6px; padding:2px 6px 8px; align-items:center; color:#cfe6f5; font-size:13px; font-weight:700 }
+  .term .bar i { width:11px; height:11px; border-radius:50%; display:inline-block }
+  .screen { background:var(--term); color:#e8f3fb; border-radius:10px; height:430px; overflow:auto; padding:12px 14px; font:15px/1.5 ui-monospace,'Cascadia Mono',Consolas,Menlo,monospace; cursor:text }
+  .screen .ln { white-space:pre-wrap; word-break:break-word }
+  .screen .p { color:var(--orange) } .screen .p b { color:#8fd0f0; font-weight:400 }
+  .screen .err { color:#ff9e9e } .screen .dim { color:#8aa3b8 } .screen .ok { color:#9be89b; font-weight:700 }
+  .screen .in { display:flex; gap:0 }
+  .screen input { flex:1; min-width:40px; background:transparent; border:0; outline:0; color:#fff; font:inherit; caret-color:var(--orange); padding:0 }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px }
+  .chips button { all:unset; cursor:pointer; font:700 14px ui-monospace,Consolas,monospace; background:var(--blue-tint); color:var(--primary); border:1px solid #cfe6f5; border-radius:20px; padding:3px 12px }
+  .chips button:hover { background:#d9eefa }
+
+  /* locks + safe */
+  .safe-grid { display:grid; grid-template-columns:1.1fr 1fr; gap:18px; align-items:center }
+  .locks3 { display:flex; gap:10px; justify-content:center; margin:6px 0 12px }
+  .lk { text-align:center; background:var(--bg); border:1px solid var(--border); border-radius:14px; padding:8px 10px; min-width:90px }
+  .lk .ic { font-size:30px; line-height:1.2; display:block; transition:transform .4s }
+  .lk.open { background:#eafbea; border-color:#9be89b } .lk.open .ic { transform:rotate(-12deg) scale(1.15) }
+  .lk small { display:block; font-weight:800; font-size:13px }
+  .digits { display:flex; justify-content:center; gap:16px; margin:6px 0 4px }
+  .digits .grp { text-align:center }
+  .digits .grp > div { display:flex; gap:6px }
+  .digits input { width:52px; height:64px; text-align:center; font:800 34px ui-monospace,Consolas,monospace; color:var(--text); border:3px solid var(--text); border-radius:10px; background:#fff }
+  .digits input:focus { outline:none; border-color:var(--orange); box-shadow:0 0 0 4px rgba(247,167,46,.25) }
+  .digits small { font-weight:800; color:var(--muted); font-size:13px }
+  .openbtn { display:block; margin:12px auto 4px }
+  .msg { text-align:center; font-weight:800; min-height:28px; margin-top:4px }
+  .msg.bad { color:#b3261e } .msg.good { color:#1d7a1d }
+  .shake { animation:shake .45s }
+  @keyframes shake { 20%,60% { transform:translateX(-8px) } 40%,80% { transform:translateX(8px) } }
+  svg.safe { width:100%; max-width:300px; height:auto; display:block; margin:0 auto }
+  svg.safe .door { transition:transform 1.2s cubic-bezier(.3,1.4,.5,1); transform-box:fill-box; transform-origin:0% 50% }
+  svg.safe.open .door { transform:perspective(600px) rotateY(-70deg) }
+  svg.safe .inside { opacity:0; transition:opacity .6s .5s } svg.safe.open .inside { opacity:1 }
+
+  /* hints */
+  details.hint { background:var(--bg); border:1px solid var(--border); border-left:6px solid var(--c); border-radius:14px; margin:10px 0; padding:4px 14px }
+  details.hint summary { cursor:pointer; font-weight:800; font-size:17px; padding:6px 0 }
+  details.hint .lvl { display:none; margin:4px 0 8px }
+  details.hint .lvl.show { display:block }
+  details.hint button.more { all:unset; cursor:pointer; font-weight:800; font-size:14px; color:var(--primary); text-decoration:underline; margin:2px 0 8px }
+  .bulbs { display:flex; gap:10px; align-items:flex-end; margin:6px 0 }
+  .bulb { all:unset; cursor:pointer; text-align:center; width:58px }
+  .bulb span { display:block; width:46px; height:46px; margin:0 auto; border-radius:50%; background:#dbe4ec; border:3px solid #9fb2c3; font-size:22px; line-height:40px }
+  .bulb.on span { background:#ffd27a; border-color:var(--orange); box-shadow:0 0 18px rgba(247,167,46,.8) }
+  .bulb b { display:block; font-size:16px } .bulb small { display:block; font-size:12px; color:var(--muted) }
+  .bulbs .sum { font:800 26px ui-monospace,Consolas,monospace; padding-bottom:16px }
+  .strip { font:700 15px ui-monospace,Consolas,monospace; letter-spacing:.32em; background:#fff; border:1px solid var(--border); border-radius:10px; padding:6px 10px; overflow-x:auto; white-space:nowrap }
+  .strip .a { color:var(--primary) } .strip .b { color:var(--orange-dk) }
+
+  /* diploma */
+  #dip { display:none }
+  #dip.show { display:block; animation:rise .6s ease both }
+  @keyframes rise { from { opacity:0; transform:translateY(20px) } to { opacity:1; transform:none } }
+  .diploma { max-width:720px; margin:6px auto 0; background:#fff; border:10px double var(--primary); border-radius:18px; padding:26px 26px 22px; text-align:center; position:relative }
+  .diploma .seal { position:absolute; right:22px; top:18px; width:84px; height:84px; border-radius:50%; background:var(--orange); color:var(--text); display:grid; place-items:center; font-weight:900; font-size:12.5px; line-height:1.15; transform:rotate(12deg); border:4px dashed #fff; box-shadow:0 0 0 4px var(--orange) }
+  .diploma h2 { font-size:46px; letter-spacing:.14em; color:var(--primary) }
+  .diploma .who { font-size:20px; font-weight:800; margin:4px 0 }
+  .diploma input { font:800 30px ui-rounded,'Segoe UI',system-ui,sans-serif; text-align:center; border:0; border-bottom:3px solid var(--text); width:min(440px,90%); margin:8px auto 10px; display:block; color:var(--primary); background:transparent }
+  .diploma input:focus { outline:none; border-bottom-color:var(--orange) }
+  .diploma p { margin:4px 0 }
+  .diploma .sigs { display:flex; justify-content:space-around; margin-top:18px; font-size:14px; color:var(--muted) }
+  .diploma .sigs b { display:block; font:italic 700 24px 'Segoe Print','Comic Sans MS',cursive; color:var(--text) }
+  .diploma .foot { margin-top:14px; font-size:12.5px; color:var(--muted) }
+  .diploma .foot img { width:22px; height:22px; vertical-align:middle; border-radius:4px; margin-right:6px }
+
+  .cta { background:linear-gradient(135deg,rgba(46,161,219,.12),rgba(247,167,46,.14)); border:1px solid #d5e6f2 }
+  .grown { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:8px }
+  .grown ul { margin:6px 0 0; padding-left:20px }
+  footer { text-align:center; color:var(--muted); font-size:14px; padding:20px 18px 40px }
+  footer a { color:var(--primary) }
+
+  @media (max-width:820px){ .hero{grid-template-columns:1fr 1fr} .hero .mid{grid-column:1/-1;grid-row:1} .hero-kid{max-width:140px;margin:0 auto} .how,.grown{grid-template-columns:1fr} .safe-grid{grid-template-columns:1fr} .screen{height:360px;font-size:14px} }
+  @media (prefers-reduced-motion:reduce){ *{animation:none !important;transition:none !important} }
+  @media print {
+    body.pd * { visibility:hidden } body.pd #dip, body.pd #dip * { visibility:visible }
+    body.pd #dip { position:absolute; left:0; top:0; width:100% } body.pd #dip .noprint { display:none }
+    body::before, #snow { display:none }
+  }
+</style>
+</head>
+<body class="sv">
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<div class="top">
+  <a class="brand" href="../"><img src="../assets/Ktronics.png" alt="Ktronics logo"><span>Ktronics AB<small class="sv">Elektronik • Energi • IT</small><small class="en">Electronics • Energy • IT</small></span></a>
+  <div class="lang"><button id="b-sv" aria-pressed="true">SV</button><button id="b-en" aria-pressed="false">EN</button></div>
+</div>
+
+<main class="wrap">
+
+  <div class="hero">
+    <div class="hero-kid"><span class="bubble sv">Vi knäcker det!</span><span class="bubble en">We'll crack it!</span><svg class="kid k1" viewBox="0 0 200 260" data-kid="1" aria-hidden="true"></svg></div>
+    <div class="mid">
+      <span class="badge sv">GRATIS UPPDRAG · 9–13 ÅR</span><span class="badge en">FREE MISSION · AGES 9–13</span>
+      <h1 class="sv">Valla Agents: <span>knäck koden</span> utan AI</h1>
+      <h1 class="en">Valla Agents: <span>crack the code</span> without AI</h1>
+      <p class="sv">Nordpolens AI har frusit. Hacka er in i Tomtens dator med en riktig terminal, knäck tre lås och öppna kassaskåpet. Bara hjärna, precis som kodknäckarna förr.</p>
+      <p class="en">The North Pole's AI has frozen. Hack into Santa's computer with a real terminal, crack three locks and open the safe. Brains only, just like the codebreakers of the past.</p>
+      <div class="btns">
+        <a class="btn btn-primary" href="#spela"><span class="sv">▶ Starta uppdraget</span><span class="en">▶ Start the mission</span></a>
+        <a class="btn btn-outline" href="berattelse/"><span class="sv">📖 Läs berättelsen först</span><span class="en">📖 Read the story first</span></a>
+      </div>
+    </div>
+    <div class="hero-kid r"><span class="bubble sv">Ingen AI? Inga problem!</span><span class="bubble en">No AI? No problem!</span><svg class="kid k2" viewBox="0 0 200 260" data-kid="2" aria-hidden="true"></svg></div>
+  </div>
+
+  <section class="card">
+    <span class="kick sv">SÅ SPELAR NI</span><span class="kick en">HOW TO PLAY</span>
+    <h2 class="sv">Tre lås, fyra siffror, ett kassaskåp</h2><h2 class="en">Three locks, four digits, one safe</h2>
+    <div class="how">
+      <div style="--c:#f7a72e"><b class="sv">1. Läs filerna</b><b class="en">1. Read the files</b><span class="sv">Skriv <code>ls</code> i terminalen och sedan <code>cat README.txt</code>. Filen berättar vad ni ska göra.</span><span class="en">Type <code>ls</code> in the terminal, then <code>cat README.txt</code>. The file tells you what to do.</span></div>
+      <div style="--c:#2ea1db"><b class="sv">2. Knäck tre lås</b><b class="en">2. Crack three locks</b><span class="sv">En gömd fil med binära tal, ett hemligt ROT13-meddelande och en logg med 5&nbsp;000 rader.</span><span class="en">A hidden file with binary numbers, a secret ROT13 message and a log with 5,000 lines.</span></div>
+      <div style="--c:#1877ad"><b class="sv">3. Öppna kassaskåpet</b><b class="en">3. Open the safe</b><span class="sv">Slå in de fyra siffrorna. Rätt kod ger ett diplom som ni kan skriva ut.</span><span class="en">Enter the four digits. The right code gives you a diploma to print.</span></div>
+    </div>
+  </section>
+
+  <section class="card" id="spela">
+    <span class="kick sv">AGENTTERMINALEN</span><span class="kick en">THE AGENT TERMINAL</span>
+    <div class="term-head">
+      <h2 class="sv">Hacka Nordpolens dator</h2><h2 class="en">Hack the North Pole's computer</h2>
+      <span class="agentid"><span class="sv">Ert kassaskåp:</span><span class="en">Your safe:</span> <span class="mono" id="aid"></span></span>
+    </div>
+    <p class="muted sv" style="margin:0 0 10px">Klicka i den mörka rutan, skriv ett kommando och tryck <kbd>Enter</kbd>. Varje agent får ett eget kassaskåp. Skicka länken till en kompis, så får ni samma.</p>
+    <p class="muted en" style="margin:0 0 10px">Click in the dark box, type a command and press <kbd>Enter</kbd>. Every agent gets their own safe. Send the link to a friend and you get the same one.</p>
+    <div class="term">
+      <div class="bar"><i style="background:#f7a72e"></i><i style="background:#2ea1db"></i><i style="background:#eaf5fc"></i>&nbsp; agent@nordpolen</div>
+      <div class="screen" id="screen" aria-live="polite">
+        <div id="out"></div>
+        <div class="in"><span class="p" id="prompt"></span><input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Kommando" /></div>
+      </div>
+    </div>
+    <div class="chips"><span class="muted sv" style="font-size:14px">Snabbknappar:</span><span class="muted en" style="font-size:14px">Quick keys:</span>
+      <button data-c="ls">ls</button><button data-c="cat README.txt">cat README.txt</button><button data-c="help">help</button><button data-c="clear">clear</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <span class="kick sv">KASSASKÅPET</span><span class="kick en">THE SAFE</span>
+    <div class="safe-grid">
+      <div>
+        <h2 class="sv">Slå in koden</h2><h2 class="en">Enter the code</h2>
+        <div class="locks3">
+          <div class="lk" id="lk1"><span class="ic">🔒</span><small class="sv">Lås 1</small><small class="en">Lock 1</small></div>
+          <div class="lk" id="lk2"><span class="ic">🔒</span><small class="sv">Lås 2</small><small class="en">Lock 2</small></div>
+          <div class="lk" id="lk3"><span class="ic">🔒</span><small class="sv">Lås 3</small><small class="en">Lock 3</small></div>
+        </div>
+        <div class="digits" id="digits">
+          <div class="grp"><div><input inputmode="numeric" maxlength="1" aria-label="1"><input inputmode="numeric" maxlength="1" aria-label="2"></div><small class="sv">lås 1</small><small class="en">lock 1</small></div>
+          <div class="grp"><div><input inputmode="numeric" maxlength="1" aria-label="3"></div><small class="sv">lås 2</small><small class="en">lock 2</small></div>
+          <div class="grp"><div><input inputmode="numeric" maxlength="1" aria-label="4"></div><small class="sv">lås 3</small><small class="en">lock 3</small></div>
+        </div>
+        <button class="btn btn-primary openbtn" id="openbtn"><span class="sv">🔓 Öppna kassaskåpet</span><span class="en">🔓 Open the safe</span></button>
+        <div class="msg" id="msg"></div>
+      </div>
+      <svg class="safe" id="safe" viewBox="0 0 260 240" aria-hidden="true">
+        <rect x="10" y="10" width="240" height="210" rx="16" fill="#1b2b3a"/>
+        <rect x="26" y="26" width="208" height="178" rx="8" fill="#0b1f30"/>
+        <g class="inside"><rect x="70" y="80" width="120" height="78" rx="6" fill="#fff" stroke="#f7a72e" stroke-width="4"/><text x="130" y="113" text-anchor="middle" font-size="16" font-weight="800" fill="#1877ad" font-family="system-ui,sans-serif">DIPLOM</text><text x="130" y="140" text-anchor="middle" font-size="26">🏅</text>
+          <text x="60" y="70" font-size="20">✨</text><text x="186" y="186" font-size="18">✨</text></g>
+        <g class="door"><rect x="26" y="26" width="208" height="178" rx="8" fill="#2ea1db" stroke="#1877ad" stroke-width="4"/>
+          <circle cx="130" cy="115" r="42" fill="#eaf5fc" stroke="#1877ad" stroke-width="6"/>
+          <g stroke="#1877ad" stroke-width="5" stroke-linecap="round"><path d="M130 81v12M130 137v12M96 115h12M152 115h12"/></g>
+          <circle cx="130" cy="115" r="12" fill="#f7a72e"/>
+          <rect x="196" y="90" width="12" height="50" rx="6" fill="#f7a72e"/>
+          <text x="130" y="190" text-anchor="middle" font-size="14" font-weight="800" fill="#fff" font-family="system-ui,sans-serif" letter-spacing="3">NORDPOLEN</text></g>
+        <rect x="30" y="220" width="30" height="12" rx="3" fill="#1b2b3a"/><rect x="200" y="220" width="30" height="12" rx="3" fill="#1b2b3a"/>
+      </svg>
+    </div>
+  </section>
+
+  <section class="card" id="dip">
+    <div class="diploma" id="diploma">
+      <div class="seal"><span class="sv">UTAN<br>AI ✔</span><span class="en">NO<br>AI ✔</span></div>
+      <h2><span class="sv">DIPLOM</span><span class="en">DIPLOMA</span></h2>
+      <div class="who sv">Härmed intygas att</div><div class="who en">This certifies that</div>
+      <input id="agentname" maxlength="32" placeholder="Skriv ditt agentnamn" aria-label="Agentnamn">
+      <p class="sv">är en riktig <b>Valla Agent</b> och har knäckt Nordpolens kod med hjärnan, utan AI:<br>dold fil, Base64, binära tal, ROT13 och grep.</p>
+      <p class="en">is a true <b>Valla Agent</b> and cracked the North Pole's code with brains, not AI:<br>a hidden file, Base64, binary numbers, ROT13 and grep.</p>
+      <p class="muted" id="dipdate"></p>
+      <div class="sigs"><div><b class="sv">Tomten</b><b class="en">Santa</b><span class="sv">Chef, Nordpolen</span><span class="en">Boss, North Pole</span></div><div><b>Pixel</b><span class="sv">Datortomte</span><span class="en">Computer elf</span></div></div>
+      <div class="foot"><img src="../assets/Ktronics.png" alt="">ktronics.se/valla-agents</div>
+    </div>
+    <div class="btns noprint" style="margin-top:14px">
+      <button class="btn btn-primary" id="printbtn"><span class="sv">🖨️ Skriv ut diplomet</span><span class="en">🖨️ Print the diploma</span></button>
+      <a class="btn btn-outline" href="./"><span class="sv">🔁 Spela igen med ny kod</span><span class="en">🔁 Play again with a new code</span></a>
+    </div>
+  </section>
+
+  <section class="card">
+    <span class="kick sv">FASTNAT?</span><span class="kick en">STUCK?</span>
+    <h2 class="sv">Tips, ett steg i taget</h2><h2 class="en">Hints, one step at a time</h2>
+    <p class="muted sv" style="margin:4px 0 0">Öppna bara det tips ni behöver. Svaret står aldrig här, det hittar ni själva i terminalen.</p>
+    <p class="muted en" style="margin:4px 0 0">Open only the hint you need. The answer is never here: you find it yourselves in the terminal.</p>
+
+    <details class="hint" style="--c:#f7a72e">
+      <summary><span class="sv">🙈 Lås 1: den gömda filen</span><span class="en">🙈 Lock 1: the hidden file</span></summary>
+      <div class="lvl show"><span class="sv">Filer vars namn börjar med en punkt syns inte med vanliga <code>ls</code>. Det finns en flagga som visar <b>alla</b> filer.</span><span class="en">Files whose names start with a dot don't show with plain <code>ls</code>. There is a flag that shows <b>all</b> files.</span></div>
+      <div class="lvl"><span class="sv">Prova <code>ls -a</code>. Filen <code>.lock1.b64</code> är skriven i Base64, och kommandot <code>base64 -d</code> avkodar den.</span><span class="en">Try <code>ls -a</code>. The file <code>.lock1.b64</code> is written in Base64, and the command <code>base64 -d</code> decodes it.</span></div>
+      <div class="lvl"><span class="sv">Binära tal: tryck på lamporna. Varje lampa är värd dubbelt så mycket som lampan till höger. Lägg ihop de som lyser.</span><span class="en">Binary numbers: press the bulbs. Each bulb is worth double the one on its right. Add up the ones that are lit.</span>
+        <div class="bulbs" id="bulbs"></div></div>
+      <button class="more"><span class="sv">Visa nästa tips ▾</span><span class="en">Show the next hint ▾</span></button>
+    </details>
+
+    <details class="hint" style="--c:#2ea1db">
+      <summary><span class="sv">🔄 Lås 2: det hemliga meddelandet</span><span class="en">🔄 Lock 2: the secret message</span></summary>
+      <div class="lvl show"><span class="sv">Läs <code>intercepted.txt</code> med <code>cat</code>. Ser det konstigt ut? Det är ROT13: varje bokstav har flyttats 13 steg i alfabetet.</span><span class="en">Read <code>intercepted.txt</code> with <code>cat</code>. Looks strange? It is ROT13: every letter has moved 13 places along the alphabet.</span></div>
+      <div class="lvl"><span class="sv">Översta raden blir den nedersta och tvärtom. Å, Ä och Ö flyttas inte.</span><span class="en">The top row turns into the bottom row and the other way round.</span>
+        <div class="strip"><span class="a">ABCDEFGHIJKLM</span><br><span class="b">NOPQRSTUVWXYZ</span></div></div>
+      <div class="lvl"><span class="sv">Kommandot <code>tr</code> byter bokstäver åt er:</span><span class="en">The command <code>tr</code> swaps the letters for you:</span><br><code>tr 'A-Za-z' 'N-ZA-Mn-za-m' &lt; intercepted.txt</code></div>
+      <button class="more"><span class="sv">Visa nästa tips ▾</span><span class="en">Show the next hint ▾</span></button>
+    </details>
+
+    <details class="hint" style="--c:#1877ad">
+      <summary><span class="sv">🔍 Lås 3: nålen i höstacken</span><span class="en">🔍 Lock 3: the needle in the haystack</span></summary>
+      <div class="lvl show"><span class="sv"><code>sleigh.log</code> har 5&nbsp;000 rader. Ingen hinner läsa allt. Meddelandet från lås 2 säger vilket ord ni ska leta efter.</span><span class="en"><code>sleigh.log</code> has 5,000 lines. Nobody has time to read them all. The message from lock 2 tells you which word to look for.</span></div>
+      <div class="lvl"><span class="sv">Kommandot <code>grep</code> skriver bara ut raderna som innehåller ett visst ord. Ken Thompson skrev det 1973.</span><span class="en">The command <code>grep</code> prints only the lines that contain a given word. Ken Thompson wrote it in 1973.</span></div>
+      <div class="lvl"><span class="sv">Skriv <code>grep</code>, ett mellanslag, ordet med stora bokstäver, ett mellanslag och <code>sleigh.log</code>.</span><span class="en">Type <code>grep</code>, a space, the word in capital letters, a space and <code>sleigh.log</code>.</span></div>
+      <button class="more"><span class="sv">Visa nästa tips ▾</span><span class="en">Show the next hint ▾</span></button>
+    </details>
+  </section>
+
+  <section class="card cta">
+    <span class="kick sv">FÖR SKOLOR, FRITIDSGÅRDAR OCH FÖRENINGAR</span><span class="kick en">FOR SCHOOLS, YOUTH CENTRES AND CLUBS</span>
+    <h2 class="sv">Gillade ni uppdraget? Bygg på riktigt med oss.</h2><h2 class="en">Liked the mission? Build the real thing with us.</h2>
+    <p class="sv">Ktronics AB leder workshops i Katrineholm och Sörmland: elektronik och lödning, programmering med micro:bit och kodknäckning som i Valla Agents. En ingenjör kommer till er och leder gruppen.</p>
+    <p class="en">Ktronics AB runs workshops in Katrineholm and Sörmland: electronics and soldering, programming with micro:bit, and codebreaking like Valla Agents. An engineer comes to you and leads the group.</p>
+    <div class="btns" style="justify-content:flex-start;margin-top:10px">
+      <a class="btn btn-blue" href="../services/training/"><span class="sv">Se kurser och priser</span><span class="en">See courses and prices</span></a>
+      <a class="btn btn-outline" rel="noopener" href="https://wa.me/46721819572?text=Hej%20Ktronics%20AB%2C%20vi%20har%20spelat%20Valla%20Agents%20och%20vill%20veta%20mer%20om%20era%20workshops."><span class="sv">Fråga oss på WhatsApp</span><span class="en">Ask us on WhatsApp</span></a>
+    </div>
+  </section>
+
+  <section class="card">
+    <span class="kick sv">FÖR VUXNA</span><span class="kick en">FOR GROWN-UPS</span>
+    <div class="grown">
+      <div><h3 class="sv">Vad lär sig barnen?</h3><h3 class="en">What do the children learn?</h3>
+        <ul class="sv"><li>Att använda en Linux-terminal: <code>ls</code>, <code>cd</code>, <code>cat</code></li><li>Dolda filer och Base64</li><li>Binära tal, datorns språk</li><li>ROT13 och Caesarchiffret</li><li>Att söka i stora filer med <code>grep</code></li><li>Vad en white hat-hackare är: man hackar bara med lov</li></ul>
+        <ul class="en"><li>Using a Linux terminal: <code>ls</code>, <code>cd</code>, <code>cat</code></li><li>Hidden files and Base64</li><li>Binary numbers, the computer's language</li><li>ROT13 and the Caesar cipher</li><li>Searching big files with <code>grep</code></li><li>What a white-hat hacker is: you only hack with permission</li></ul></div>
+      <div><h3 class="sv">Bra att veta</h3><h3 class="en">Good to know</h3>
+        <ul class="sv"><li>För 9–13 år. Yngre klarar det med en vuxen bredvid.</li><li>Tar 20–45 minuter. Bäst på en dator med tangentbord.</li><li>Gratis. Inget konto och ingen reklam.</li><li>Spelet sparar inget och skickar inget. Allt händer i er webbläsare.</li></ul>
+        <ul class="en"><li>For ages 9–13. Younger children manage with an adult beside them.</li><li>Takes 20–45 minutes. Best on a computer with a keyboard.</li><li>Free. No account and no ads.</li><li>The game saves nothing and sends nothing. Everything happens in your browser.</li></ul></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  © <span id="year"></span> Ktronics AB · Katrineholm · <span class="sv">Org.nr</span><span class="en">Company reg. no.</span> 559469-3508 · <a href="../privacy/"><span class="sv">Integritetspolicy</span><span class="en">Privacy policy</span></a>
+</footer>
+
+<script>
+/* ===================== kid agents (same drawings as the story) ===================== */
+const INK='#1b2b3a';
+function kid(n){
+  if(n===1){ const S='#b97a4f';
+    return `<g class="body"><rect x="76" y="196" width="20" height="46" rx="8" fill="${INK}"/><rect x="104" y="196" width="20" height="46" rx="8" fill="${INK}"/>
+      <ellipse cx="82" cy="246" rx="17" ry="8" fill="#f7a72e"/><ellipse cx="118" cy="246" rx="17" ry="8" fill="#f7a72e"/>
+      <path d="M64 152 Q46 178 56 202" stroke="#2ea1db" stroke-width="19" stroke-linecap="round" fill="none"/><circle cx="56" cy="205" r="9.5" fill="${S}"/>
+      <path d="M60 208 Q56 140 100 132 Q144 140 140 208 Z" fill="#2ea1db"/><path d="M84 134 Q100 154 116 134" fill="none" stroke="#1877ad" stroke-width="5"/>
+      <path d="M100 150V206" stroke="#1877ad" stroke-width="3"/><rect x="78" y="176" width="44" height="18" rx="7" fill="#1877ad" opacity=".55"/>
+      <g class="mag"><path d="M136 152 Q160 146 162 116" stroke="#2ea1db" stroke-width="19" stroke-linecap="round" fill="none"/><circle cx="162" cy="112" r="9.5" fill="${S}"/>
+        <path d="M165 104 L173 84" stroke="#7a4b2e" stroke-width="7" stroke-linecap="round"/><circle cx="179" cy="68" r="18" fill="#eaf5fc" fill-opacity=".75" stroke="${INK}" stroke-width="5"/>
+        <path d="M170 62 q5 -7 13 -6" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/></g>
+      <rect x="90" y="116" width="20" height="20" fill="${S}"/><circle cx="56" cy="88" r="9" fill="${S}"/><circle cx="144" cy="88" r="9" fill="${S}"/><circle cx="100" cy="82" r="44" fill="${S}"/>
+      <path d="M57 80 Q54 34 100 32 Q148 32 144 76 L137 60 L128 72 L119 54 L108 70 L98 52 L88 70 L77 56 L68 74 Z" fill="#1d1712"/>
+      <rect x="64" y="74" width="32" height="21" rx="8" fill="${INK}"/><rect x="104" y="74" width="32" height="21" rx="8" fill="${INK}"/>
+      <path d="M96 81h8" stroke="${INK}" stroke-width="4"/><path d="M69 79l8 0M109 79l8 0" stroke="#8fd0f0" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="72" cy="104" r="6.5" fill="#f7a72e" opacity=".35"/><circle cx="128" cy="104" r="6.5" fill="#f7a72e" opacity=".35"/>
+      <path d="M85 107 Q100 121 115 107" stroke="#5a2a14" stroke-width="4.5" fill="none" stroke-linecap="round"/></g>`; }
+  const S='#f2c8a2';
+  return `<g class="body"><rect x="76" y="196" width="20" height="46" rx="8" fill="${INK}"/><rect x="104" y="196" width="20" height="46" rx="8" fill="${INK}"/>
+    <ellipse cx="82" cy="246" rx="17" ry="8" fill="#2ea1db"/><ellipse cx="118" cy="246" rx="17" ry="8" fill="#2ea1db"/>
+    <path d="M60 208 Q56 140 100 132 Q144 140 140 208 Z" fill="#f7a72e"/><path d="M84 134 Q100 154 116 134" fill="none" stroke="#d9871a" stroke-width="5"/>
+    <rect x="62" y="158" width="76" height="52" rx="7" fill="#dce8f2" stroke="${INK}" stroke-width="3.5"/>
+    <circle cx="100" cy="184" r="9" fill="#2ea1db"/><path d="M100 177v14M94 180l12 8M106 180l-12 8" stroke="#fff" stroke-width="2.2"/><circle cx="78" cy="170" r="5" fill="#f7a72e"/>
+    <path d="M66 150 Q52 178 64 190" stroke="#f7a72e" stroke-width="19" stroke-linecap="round" fill="none"/><circle cx="64" cy="193" r="9.5" fill="${S}"/>
+    <path d="M134 150 Q148 178 136 190" stroke="#f7a72e" stroke-width="19" stroke-linecap="round" fill="none"/><circle cx="136" cy="193" r="9.5" fill="${S}"/>
+    <rect x="90" y="116" width="20" height="20" fill="${S}"/><circle cx="56" cy="90" r="9" fill="${S}"/><circle cx="144" cy="90" r="9" fill="${S}"/><circle cx="100" cy="84" r="44" fill="${S}"/>
+    <path d="M58 76 Q60 96 74 92 Q70 80 80 74 Z M142 76 Q140 96 126 92 Q130 80 120 74 Z" fill="#9b5a2a"/>
+    <path d="M55 74 Q55 26 100 26 Q145 26 145 74 Z" fill="#2ea1db"/><path d="M72 40 l10 30 M92 30 l4 40 M112 30 l-2 40 M130 40 l-8 30" stroke="#1877ad" stroke-width="3" opacity=".5"/>
+    <rect x="52" y="66" width="96" height="16" rx="8" fill="#1877ad"/><circle cx="100" cy="22" r="11" fill="#fff" stroke="#cfe6f5" stroke-width="2"/>
+    <g class="blink"><ellipse cx="83" cy="96" rx="8" ry="10" fill="${INK}"/><ellipse cx="117" cy="96" rx="8" ry="10" fill="${INK}"/><circle cx="86" cy="92" r="3" fill="#fff"/><circle cx="120" cy="92" r="3" fill="#fff"/></g>
+    <circle cx="70" cy="110" r="6.5" fill="#f7a72e" opacity=".35"/><circle cx="130" cy="110" r="6.5" fill="#f7a72e" opacity=".35"/>
+    <path d="M86 112 Q100 128 114 112 Z" fill="#7a2e1f"/><path d="M93 118 Q100 124 107 118" fill="#e8736b"/></g>`;
+}
+document.querySelectorAll('svg[data-kid]').forEach(s=>s.innerHTML=kid(+s.dataset.kid));
+
+/* ===================== this agent's safe: a code from the ?agent= id (nothing is stored) ===================== */
+function newId(){const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',r=new Uint32Array(5);crypto.getRandomValues(r);return [...r].map(x=>a[x%a.length]).join('');}
+const qs=new URLSearchParams(location.search);
+let AGENT=(qs.get('agent')||'').toUpperCase();
+if(!/^[A-Z0-9]{5}$/.test(AGENT)){ AGENT=newId(); qs.set('agent',AGENT); history.replaceState(null,'',location.pathname+'?'+qs.toString()+location.hash); }
+document.getElementById('aid').textContent=AGENT;
+function hashStr(s){let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619);}return h>>>0;}
+function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+const R=rng(hashStr('valla:'+AGENT));
+let D; do { D=[0,1,2,3].map(()=>Math.floor(R()*10)); } while(new Set(D).size<3 || D.join('')==='5903');
+const GOLD_ROW=1200+Math.floor(R()*3600), LOG_SEED=Math.floor(R()*2147483647);
+const now=new Date(), XMAS_YEAR=now.getMonth()===11?now.getFullYear():now.getFullYear()-1;
+
+/* ===================== language ===================== */
+const KEY='ktronics-lang';
+let LANG='sv'; try{ if(localStorage.getItem(KEY)==='en') LANG='en'; }catch(e){}
+if(qs.get('lang')==='en'||qs.get('lang')==='sv') LANG=qs.get('lang');
+
+/* ===================== the files ===================== */
+const rot13=s=>s.replace(/[A-Za-z]/g,c=>{const b=c<='Z'?65:97;return String.fromCharCode((c.charCodeAt(0)-b+13)%26+b);});
+const b64enc=s=>{let bin='';new TextEncoder().encode(s).forEach(b=>bin+=String.fromCharCode(b));return btoa(bin);};
+const b64dec=s=>new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(atob(s.replace(/\s+/g,'')),c=>c.charCodeAt(0)));
+const bin4=n=>n.toString(2).padStart(4,'0');
+function texts(l){
+  if(l==='sv'){ const W='NOLL ETT TVÅ TRE FYRA FEM SEX SJU ÅTTA NIO'.split(' ');
+    return { W,
+readme:`=== NORDPOLENS HÖGKVARTER - HEMLIG MAPP ===
+
+Välkomna, Valla Agents.
+
+Ni är white hat-hackare. White hats hackar bara med
+lov, för att hitta svaga punkter så att de kan lagas.
+Nordpolens högkvarter ger er lov att hacka alla filer
+i den här mappen.
+
+Kassaskåpets kod har 4 siffror. Tre lås vaktar dem:
+lås 1 har två siffror,
+lås 2 och lås 3 har en siffra var.
+
+LÅS 1 är en dold fil i den här mappen.
+Dolda filer börjar med en punkt. Visa dem med:
+
+    ls -a
+
+Den dolda filen är skriven i Base64. Avkoda den med:
+
+    base64 -d .lock1.b64
+`,
+lock1:`
+  LÅS 1 ÖPPET. Snyggt hackat, Valla Agents.
+
+  Datorer tänker binärt: 1 = på, 0 = av.
+  Varje plats är värd dubbelt så mycket som platsen till höger:
+
+        8  4  2  1
+
+  SIFFRA 1 = ${bin4(D[0])}
+  SIFFRA 2 = ${bin4(D[1])}
+
+  Räkna ut dem och skriv dem i kassaskåpets rutor.
+
+  LÅS 2: nissarna har snappat upp ett meddelande: intercepted.txt
+  Det är skrivet i ROT13: varje bokstav har flyttats 13 steg
+  i alfabetet. Flyttar man 13 steg till kommer den tillbaka.
+  Avkoda det med:
+
+    tr 'A-Za-z' 'N-ZA-Mn-za-m' < intercepted.txt
+
+  (Tips: markera raden med musen, kopiera med Ctrl+C
+  och klistra in med Ctrl+V.)
+`,
+plain2:`LÅS 2 ÖPPET. Julius Caesar gömde sina brev så här för över 2 000 år sedan.
+Han flyttade varje bokstav 3 steg. Ni har just backat 13.
+
+SIFFRA 3 = ${W[D[2]]}
+
+LÅS 3: Jultomtens slädlogg har 5 000 rader. Bara EN rad säger GULD.
+Riktiga hackare läser inte 5 000 rader. De söker:
+
+grep GULD sleigh.log
+
+Bonus: räkna raderna med  wc -l sleigh.log
+`,
+gold:`status=GULD  SIFFRA 4 = ${D[3]}  Slå nu in alla 4 siffrorna på kassaskåpet!`,
+log:{sl:'SLÄDE-1',sp:'fart',rd:'renar',pr:'paket',st:['OK','OK','OK','SNÖ','VIND','IS','SNABB','LÅNGSAM','KAKAOPAUS']},
+pixel:`Psst, agent! Uppdraget ligger i mappen Desktop/NORTH-POLE.
+Gå dit med:  cd ~/Desktop/NORTH-POLE
+/Pixel 🧝
+`};}
+  const W='ZERO ONE TWO THREE FOUR FIVE SIX SEVEN EIGHT NINE'.split(' ');
+  return { W,
+readme:`=== NORTH POLE HQ - SECURE FOLDER ===
+
+Welcome, Valla Agents.
+
+You are white-hat hackers. White hats hack only with
+permission, to find weak spots so they can be fixed.
+North Pole HQ gives you permission to hack every file
+in this folder.
+
+The safe code has 4 digits. Three locks guard them:
+lock 1 holds two digits,
+locks 2 and 3 hold one digit each.
+
+LOCK 1 is a hidden file in this folder.
+Hidden files start with a dot. Show them with:
+
+    ls -a
+
+The hidden file is written in Base64. Decode it with:
+
+    base64 -d .lock1.b64
+`,
+lock1:`
+  LOCK 1 OPEN. Nice hacking, Valla Agents.
+
+  Computers think in binary: 1 = on, 0 = off.
+  Each place is worth double the one on its right:
+
+        8  4  2  1
+
+  DIGIT 1 = ${bin4(D[0])}
+  DIGIT 2 = ${bin4(D[1])}
+
+  Work them out and type them into the safe's boxes.
+
+  LOCK 2: the elves intercepted a message: intercepted.txt
+  It is in ROT13: every letter moved 13 places along the
+  alphabet. Moving 13 more brings it back. Decode it with:
+
+    tr 'A-Za-z' 'N-ZA-Mn-za-m' < intercepted.txt
+
+  (Tip: select the line with the mouse, copy it with
+  Ctrl+C, then paste it with Ctrl+V.)
+`,
+plain2:`LOCK 2 OPEN. Julius Caesar hid his letters like this over 2,000 years ago.
+He moved every letter 3 places. You just undid 13.
+
+DIGIT 3 = ${W[D[2]]}
+
+LOCK 3: Santa's sleigh log has 5,000 lines. Only ONE line says GOLD.
+Real hackers don't read 5,000 lines. They search:
+
+grep GOLD sleigh.log
+
+Bonus: count the lines with  wc -l sleigh.log
+`,
+gold:`status=GOLD  DIGIT 4 = ${D[3]}  Now type all 4 digits into the safe!`,
+log:{sl:'SLEIGH-1',sp:'speed',rd:'reindeer',pr:'presents',st:['OK','OK','OK','SNOW','WIND','ICE','FAST','SLOW','COCOA-BREAK']},
+pixel:`Psst, agent! The mission is in the folder Desktop/NORTH-POLE.
+Go there with:  cd ~/Desktop/NORTH-POLE
+/Pixel 🧝
+`};
+}
+function sleighLog(t){
+  const r=rng(LOG_SEED), pick=a=>a[Math.floor(r()*a.length)], ri=(a,b)=>a+Math.floor(r()*(b-a+1)), p2=n=>String(n).padStart(2,'0');
+  const rows=[];
+  for(let i=0;i<5000;i++){
+    const s=i*3, h=18+Math.floor(s/3600), m=Math.floor(s/60)%60, sec=s%60;
+    const lat=(89.99-i*0.0061+(r()-.5)*.02).toFixed(4).padStart(8), lon=(-179.9+i*0.071+(r()-.5)*.1).toFixed(4).padStart(9);
+    const tail=i===GOLD_ROW?t.gold:`status=${pick(t.log.st)}  ${t.log.pr}=${ri(1000,99999)}`;
+    rows.push(`${XMAS_YEAR}-12-24 ${p2(h%24)}:${p2(m)}:${p2(sec)}  ${t.log.sl}  lat=${lat}  lon=${lon}  ${t.log.sp}=${ri(900,3000)} km/s  ${t.log.rd}=${pick([8,9])}  ${tail}`);
+  }
+  return rows.join('\n')+'\n';
+}
+const HOME='/home/agent', MISSION=HOME+'/Desktop/NORTH-POLE';
+let FS={}, TX=null;
+function buildFS(){
+  TX=texts(LANG);
+  const raw=b64enc(TX.lock1), wrapped=raw.match(/.{1,64}/g).join('\n')+'\n';
+  FS={'/':{d:1},'/home':{d:1},[HOME]:{d:1},[HOME+'/Desktop']:{d:1},[MISSION]:{d:1},
+      [HOME+'/pixel.txt']:{c:TX.pixel},
+      [MISSION+'/README.txt']:{c:TX.readme},[MISSION+'/.lock1.b64']:{c:wrapped},
+      [MISSION+'/intercepted.txt']:{c:rot13(TX.plain2)},[MISSION+'/sleigh.log']:{c:sleighLog(TX)}};
+}
+
+/* ===================== the terminal ===================== */
+const out=document.getElementById('out'), screen=document.getElementById('screen'), cmdEl=document.getElementById('cmd'), promptEl=document.getElementById('prompt');
+let cwd=MISSION; const hist=[]; let hi=0;
+const M={
+  sv:{nf:'Ingen sådan fil eller katalog', isdir:'Är en katalog', notdir:'Inte en katalog', cnf:'kommandot hittades inte. Skriv help för att se kommandona.',
+      case:'(Linux bryr sig om stora och små bokstäver. Prova: ', noin:'saknar indata. Använd < fil eller |', badb64:'ogiltig indata', nomatch:'(ingen rad hittades)',
+      ro:'Mappen är skrivskyddad. Agenter läser, de ändrar inget.', quote:'ett citattecken saknar sin partner',
+      welcome:['Välkommen, agent! Nordpolens AI har frusit. ❄️','Ni står i mappen NORTH-POLE. Skriv  ls  och tryck Enter.','Behöver ni hjälp? Skriv  help'],
+      help:`Kommandon:
+  ls            visa filerna (ls -a visar även dolda)
+  cat FIL       visa vad som står i en fil
+  cd MAPP       gå till en mapp (cd .. går upp ett steg)
+  pwd           visa var du är
+  base64 -d     avkoda Base64
+  tr A B        byt bokstäver (används med < fil)
+  grep ORD FIL  visa raderna som innehåller ORD
+  head, tail    visa början eller slutet av en fil
+  wc -l FIL     räkna raderna
+  clear         töm skärmen
+Pil upp = förra kommandot.  Tab = fyll i filnamnet.`,
+      sudo:'Fint försök! White hats frågar om lov i stället. 😄', rm:'Nej nej! White hats förstör ingenting.', exit:'Det finns ingen väg ut. Uppdraget väntar! 🕵️',
+      ai:'AI:n är frusen! ❄️ Använd hjärnan i stället.', rot:'Det kommandot finns inte. Riktiga hackare använder tr!', py:'Inte idag. Det här uppdraget klaras med Linux-kommandon.',
+      ho:'Ho ho ho! 🎅', hack:'Det finns inget hack-kommando. Riktiga hackare tänker. 😉', open:['🔓 LÅS 1 ÖPPET!','🔓 LÅS 2 ÖPPET!','🔓 LÅS 3 ÖPPET! Nu har ni alla fyra siffrorna.'],
+      lang:'(språk: svenska, filerna är bytta)'},
+  en:{nf:'No such file or directory', isdir:'Is a directory', notdir:'Not a directory', cnf:'command not found. Type help to see the commands.',
+      case:'(Linux cares about capital letters. Try: ', noin:'missing input. Use < file or |', badb64:'invalid input', nomatch:'(no line found)',
+      ro:'The folder is read-only. Agents read, they change nothing.', quote:'a quote mark is missing its partner',
+      welcome:['Welcome, agent! The North Pole\'s AI has frozen. ❄️','You are in the folder NORTH-POLE. Type  ls  and press Enter.','Need help? Type  help'],
+      help:`Commands:
+  ls             list the files (ls -a shows hidden ones too)
+  cat FILE       show what is in a file
+  cd FOLDER      go into a folder (cd .. goes up one level)
+  pwd            show where you are
+  base64 -d      decode Base64
+  tr A B         swap letters (use with < file)
+  grep WORD FILE show the lines that contain WORD
+  head, tail     show the start or end of a file
+  wc -l FILE     count the lines
+  clear          clear the screen
+Arrow up = last command.  Tab = complete the file name.`,
+      sudo:'Nice try! White hats ask for permission instead. 😄', rm:'No no! White hats break nothing.', exit:'There is no way out. The mission is waiting! 🕵️',
+      ai:'The AI is frozen! ❄️ Use your brain instead.', rot:'That command does not exist. Real hackers use tr!', py:'Not today. This mission is solved with Linux commands.',
+      ho:'Ho ho ho! 🎅', hack:'There is no hack command. Real hackers think. 😉', open:['🔓 LOCK 1 OPEN!','🔓 LOCK 2 OPEN!','🔓 LOCK 3 OPEN! Now you have all four digits.'],
+      lang:'(language: English, the files have changed)'}
+};
+const m=k=>M[LANG][k];
+const shortPath=p=>p===HOME?'~':p.startsWith(HOME+'/')?'~'+p.slice(HOME.length):p;
+function setPrompt(){ promptEl.innerHTML=`agent@nordpolen<b>:${shortPath(cwd)}$</b>&nbsp;`; }
+function line(text,cls){ const d=document.createElement('div'); d.className='ln'+(cls?' '+cls:''); d.textContent=text; out.appendChild(d); return d; }
+function echoCmd(c){ const d=document.createElement('div'); d.className='ln'; d.innerHTML=`<span class="p">agent@nordpolen<b>:${shortPath(cwd)}$</b></span> `; d.appendChild(document.createTextNode(c)); out.appendChild(d); }
+const scrollDown=()=>{ screen.scrollTop=screen.scrollHeight; };
+
+function resolve(p){
+  if(!p) return cwd;
+  if(p==='~'||p.startsWith('~/')) p=HOME+p.slice(1);
+  const st=[]; for(const x of (p.startsWith('/')?p:cwd+'/'+p).split('/')){ if(!x||x==='.') continue; if(x==='..') st.pop(); else st.push(x); }
+  return '/'+st.join('/');
+}
+const parent=p=>p==='/'?'/':(p.slice(0,p.lastIndexOf('/'))||'/');
+const base=p=>p.slice(p.lastIndexOf('/')+1);
+const kids=dir=>Object.keys(FS).filter(p=>p!=='/'&&parent(p)===dir).map(base);
+function readFile(name,cmd){ const p=resolve(name), n=FS[p]; if(!n) return {err:`${cmd}: ${name}: ${m('nf')}`}; if(n.d) return {err:`${cmd}: ${name}: ${m('isdir')}`}; return {out:n.c}; }
+
+function lex(s){
+  const t=[]; let cur='', q=null, has=false;
+  const push=()=>{ if(cur||has){ t.push(cur); cur=''; has=false; } };
+  for(const c of s){
+    if(q){ if(c===q) q=null; else cur+=c; continue; }
+    if(c==="'"||c==='"'){ q=c; has=true; continue; }
+    if(c===' '||c==='\t'){ push(); continue; }
+    if(c==='|'||c==='<'||c==='>'){ push(); t.push({op:c}); continue; }
+    cur+=c;
+  }
+  if(q) return null; push(); return t;
+}
+function expandSet(s){ const o=[]; for(let i=0;i<s.length;i++){ if(s[i+1]==='-'&&i+2<s.length){ const a=s.charCodeAt(i), b=s.charCodeAt(i+2); for(let c=a;c<=b;c++) o.push(String.fromCharCode(c)); i+=2; } else o.push(s[i]); } return o; }
+function linesOf(txt){ const a=txt.split('\n'); if(a[a.length-1]==='') a.pop(); return a; }
+function nFlag(args,def){ let n=def; const rest=[]; for(let i=0;i<args.length;i++){ const a=args[i]; if(a==='-n'){ n=parseInt(args[++i],10); } else if(/^-\d+$/.test(a)) n=parseInt(a.slice(1),10); else rest.push(a);} return {n:isNaN(n)?def:n,rest}; }
+function input(files,stdin,cmd){ if(files.length){ let s=''; for(const f of files){ const r=readFile(f,cmd); if(r.err) return r; s+=r.out; } return {out:s}; } if(stdin!=null) return {out:stdin}; return {err:`${cmd}: ${m('noin')}`}; }
+
+const CMDS={
+  help:()=>({out:m('help')}),
+  ls:(a)=>{ let all=false,long=false; const ps=[];
+    for(const x of a){ if(x.startsWith('-')){ if(/[^-al]/.test(x)) return {err:`ls: ${x}?`}; if(x.includes('a')) all=true; if(x.includes('l')) long=true; } else ps.push(x); }
+    const p=resolve(ps[0]), n=FS[p]; if(!n) return {err:`ls: ${ps[0]}: ${m('nf')}`}; if(!n.d) return {out:base(p)};
+    let names=kids(p).sort((x,y)=>x.replace(/^\./,'').localeCompare(y.replace(/^\./,'')));
+    if(!all) names=names.filter(x=>!x.startsWith('.')); else names=['.','..',...names];
+    const info=nm=>{ const fp=nm==='.'?p:nm==='..'?parent(p):p+'/'+nm, node=FS[fp]||{d:1}; return {node,isD:!!node.d}; };
+    if(long) return {out:names.map(nm=>{ const {node,isD}=info(nm); const size=isD?4096:new TextEncoder().encode(node.c).length; return `${isD?'drwxr-xr-x':'-rw-r--r--'} 1 agent agent ${String(size).padStart(7)} dec 24  ${nm}${isD&&nm!=='.'&&nm!=='..'?'/':''}`; }).join('\n')};
+    return {out:names.map(nm=>info(nm).isD&&nm!=='.'&&nm!=='..'?nm+'/':nm).join('   ')}; },
+  cd:(a)=>{ const p=resolve(a[0]||'~'), n=FS[p]; if(!n) return {err:`cd: ${a[0]}: ${m('nf')}`}; if(!n.d) return {err:`cd: ${a[0]}: ${m('notdir')}`}; cwd=p; setPrompt(); return {out:''}; },
+  pwd:()=>({out:cwd}),
+  cat:(a,si)=>input(a.filter(x=>x!=='-'),si,'cat'),
+  head:(a,si)=>{ const {n,rest}=nFlag(a,10), r=input(rest,si,'head'); return r.err?r:{out:linesOf(r.out).slice(0,n).join('\n')}; },
+  tail:(a,si)=>{ const {n,rest}=nFlag(a,10), r=input(rest,si,'tail'); return r.err?r:{out:linesOf(r.out).slice(-n).join('\n')}; },
+  wc:(a,si)=>{ const fl=a.filter(x=>x.startsWith('-')), fs=a.filter(x=>!x.startsWith('-')), r=input(fs,si,'wc'); if(r.err) return r;
+    const L=(r.out.match(/\n/g)||[]).length, Wd=(r.out.match(/\S+/g)||[]).length, C=new TextEncoder().encode(r.out).length, nm=fs[0]?' '+fs[0]:'';
+    return {out:fl.includes('-l')?`${L}${nm}`:`${L} ${Wd} ${C}${nm}`}; },
+  base64:(a,si)=>{ const dec=a.includes('-d')||a.includes('--decode'), fs=a.filter(x=>!x.startsWith('-')), r=input(fs,si,'base64'); if(r.err) return r;
+    if(!dec) return {out:b64enc(r.out).match(/.{1,64}/g).join('\n')};
+    try{ return {out:b64dec(r.out)}; }catch(e){ return {err:`base64: ${m('badb64')}`}; } },
+  tr:(a,si)=>{ const sets=a.filter(x=>!x.startsWith('-')); if(sets.length<2) return {err:'tr: tr SET1 SET2'}; if(si==null) return {err:`tr: ${m('noin')}`};
+    const A=expandSet(sets[0]), B=expandSet(sets[1]); const map={}; A.forEach((c,i)=>map[c]=B[Math.min(i,B.length-1)]);
+    return {out:[...si].map(c=>map[c]??c).join('')}; },
+  grep:(a,si)=>{ let ic=false,num=false,cnt=false,inv=false; const ps=[];
+    for(const x of a){ if(/^-[invc]+$/.test(x)){ ic=ic||x.includes('i'); num=num||x.includes('n'); cnt=cnt||x.includes('c'); inv=inv||x.includes('v'); } else ps.push(x); }
+    if(!ps.length) return {err:'grep: grep ORD FIL'}; const pat=ps[0], r=input(ps.slice(1),si,'grep'); if(r.err) return r;
+    const P=ic?pat.toLowerCase():pat; const hits=[]; linesOf(r.out).forEach((l,i)=>{ const has=(ic?l.toLowerCase():l).includes(P); if(has!==inv) hits.push(num?`${i+1}:${l}`:l); });
+    if(cnt) return {out:String(hits.length)}; return hits.length?{out:hits.join('\n')}:{out:'',note:m('nomatch')}; },
+  echo:(a)=>({out:a.join(' ')}),
+  whoami:()=>({out:'agent'}),
+  date:()=>({out:new Date().toString()}),
+  history:()=>({out:hist.map((h,i)=>`${String(i+1).padStart(4)}  ${h}`).join('\n')}),
+  clear:()=>({clear:true}),
+  man:(a)=>({out:a[0]&&CMDS[a[0]]?`${a[0]}: ${(m('help').split('\n').find(l=>l.trim().startsWith(a[0]))||'').trim()}`:m('help')}),
+  sudo:()=>({out:m('sudo')}), rm:()=>({out:m('rm')}), mv:()=>({out:m('ro')}), cp:()=>({out:m('ro')}), touch:()=>({out:m('ro')}), mkdir:()=>({out:m('ro')}), nano:()=>({out:m('ro')}), vim:()=>({out:m('ro')}),
+  exit:()=>({out:m('exit')}), logout:()=>({out:m('exit')}),
+  ai:()=>({out:m('ai')}), chatgpt:()=>({out:m('ai')}), claude:()=>({out:m('ai')}), copilot:()=>({out:m('ai')}), gemini:()=>({out:m('ai')}),
+  rot13:()=>({out:m('rot')}), python:()=>({out:m('py')}), python3:()=>({out:m('py')}), hack:()=>({out:m('hack')}),
+  tomten:()=>({out:m('ho')}), santa:()=>({out:m('ho')})
+};
+
+const opened=[false,false,false];
+function checkLocks(txt){
+  if(!txt) return;
+  const tests=[TX.lock1.trim().slice(0,20), TX.plain2.slice(0,14), TX.gold.slice(0,14)];
+  const short=(txt.match(/\n/g)||[]).length<100;   // reading all 5,000 log lines does not count as finding the line
+  tests.forEach((t,i)=>{ if(!opened[i] && txt.includes(t) && (i<2||short)){ opened[i]=true; setTimeout(()=>{ line(m('open')[i],'ok'); scrollDown(); },150);
+    const el=document.getElementById('lk'+(i+1)); el.classList.add('open'); el.querySelector('.ic').textContent='🔓'; puff(40); } });
+}
+
+function run(raw){
+  const c=raw.trim(); echoCmd(raw); if(!c){ scrollDown(); return; }
+  hist.push(c); hi=hist.length;
+  const toks=lex(c); if(!toks){ line(m('quote'),'err'); scrollDown(); return; }
+  const segs=[[]]; for(const t of toks){ if(t&&t.op==='|') segs.push([]); else segs[segs.length-1].push(t); }
+  let stdin=null, res=null;
+  for(const seg of segs){
+    const args=[]; let redirectIn=null;
+    for(let i=0;i<seg.length;i++){ const t=seg[i]; if(t&&t.op==='<'){ redirectIn=seg[++i]; } else if(t&&t.op==='>'){ line(m('ro'),'err'); scrollDown(); return; } else args.push(t); }
+    if(redirectIn!=null){ if(typeof redirectIn!=='string'){ line('syntax error','err'); scrollDown(); return; } const r=readFile(redirectIn,'bash'); if(r.err){ line(r.err,'err'); scrollDown(); return; } stdin=r.out; }
+    const [name,...rest]=args; if(!name){ line('syntax error','err'); scrollDown(); return; }
+    const fn=CMDS[name];
+    if(!fn){ line(`${name}: ${m('cnf')}`,'err'); if(CMDS[name.toLowerCase()]) line(m('case')+name.toLowerCase()+')','dim'); scrollDown(); return; }
+    res=fn(rest,stdin);
+    if(res.err){ line(res.err,'err'); scrollDown(); return; }
+    stdin=res.out;
+  }
+  if(res.clear){ out.innerHTML=''; return; }
+  if(res.out) line(res.out.replace(/\n$/,''));
+  if(res.note) line(res.note,'dim');
+  checkLocks(res.out);
+  scrollDown();
+}
+function complete(){
+  const v=cmdEl.value, m2=v.match(/(\S*)$/), part=m2[1]; const dirPart=part.includes('/')?part.slice(0,part.lastIndexOf('/')+1):'', stem=part.slice(dirPart.length);
+  const dir=resolve(dirPart||'.'); if(!FS[dir]||!FS[dir].d) return;
+  const opts=kids(dir).filter(n=>n.startsWith(stem)&&(stem.startsWith('.')||!n.startsWith('.')));
+  if(opts.length===1){ const fp=(dir==='/'?'':dir)+'/'+opts[0], full=dirPart+opts[0]+(FS[fp]&&FS[fp].d?'/':''); cmdEl.value=v.slice(0,v.length-part.length)+full; }
+  else if(opts.length>1){ echoCmd(v); line(opts.join('   ')); scrollDown(); }
+}
+cmdEl.addEventListener('keydown',e=>{
+  if(e.key==='Enter'){ const v=cmdEl.value; cmdEl.value=''; run(v); }
+  else if(e.key==='ArrowUp'){ if(hi>0){ hi--; cmdEl.value=hist[hi]; } e.preventDefault(); }
+  else if(e.key==='ArrowDown'){ if(hi<hist.length-1){ hi++; cmdEl.value=hist[hi]; } else { hi=hist.length; cmdEl.value=''; } e.preventDefault(); }
+  else if(e.key==='Tab'){ e.preventDefault(); complete(); }
+  else if(e.key==='l'&&e.ctrlKey){ e.preventDefault(); out.innerHTML=''; }
+});
+screen.addEventListener('click',()=>{ if(!String(window.getSelection())) cmdEl.focus({preventScroll:true}); });
+document.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{ run(b.dataset.c); cmdEl.focus({preventScroll:true}); });
+
+/* ===================== the safe ===================== */
+const boxes=[...document.querySelectorAll('#digits input')], msg=document.getElementById('msg');
+boxes.forEach((b,i)=>{
+  b.addEventListener('input',()=>{ b.value=b.value.replace(/\D/g,'').slice(-1); if(b.value&&i<3) boxes[i+1].focus(); });
+  b.addEventListener('keydown',e=>{ if(e.key==='Backspace'&&!b.value&&i>0) boxes[i-1].focus(); if(e.key==='Enter') tryOpen(); });
+});
+const BAD={sv:['Fel kod! Isräven fnissar bakom snödrivan… 🦊','Inte riktigt. Kolla siffrorna igen.','Nästan? Räkna de binära talen en gång till.'],en:['Wrong code! The Ice Fox giggles behind the snowdrift… 🦊','Not quite. Check the digits again.','Close? Count the binary numbers once more.']};
+let tries=0;
+function tryOpen(){
+  const v=boxes.map(b=>b.value).join('');
+  if(v.length<4){ msg.className='msg bad'; msg.textContent=LANG==='sv'?'Fyll i alla fyra rutorna.':'Fill in all four boxes.'; return; }
+  if(v===D.join('')){
+    msg.className='msg good'; msg.textContent=LANG==='sv'?'KASSASKÅPET ÄR ÖPPET! 🎉 Inuti ligger ett diplom till er.':'THE SAFE IS OPEN! 🎉 There is a diploma inside for you.';
+    document.getElementById('safe').classList.add('open'); boxes.forEach(b=>b.disabled=true); puff(220);
+    document.querySelectorAll('.hero .kid').forEach(k=>{k.classList.remove('jump');void k.getBoundingClientRect();k.classList.add('jump');});
+    const dip=document.getElementById('dip'); dip.classList.add('show'); setDate();
+    setTimeout(()=>dip.scrollIntoView({behavior:'smooth',block:'start'}),1400);
+  } else {
+    const card=document.getElementById('digits'); card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake');
+    msg.className='msg bad'; msg.textContent=BAD[LANG][tries++%3];
+  }
+}
+document.getElementById('openbtn').onclick=tryOpen;
+function setDate(){ document.getElementById('dipdate').textContent=new Date().toLocaleDateString(LANG==='sv'?'sv-SE':'en-GB',{day:'numeric',month:'long',year:'numeric'})+' · '+(LANG==='sv'?'Kassaskåp ':'Safe ')+AGENT; }
+document.getElementById('printbtn').onclick=()=>{ document.body.classList.add('pd'); window.print(); };
+addEventListener('afterprint',()=>document.body.classList.remove('pd'));
+
+/* ===================== hints ===================== */
+document.querySelectorAll('details.hint').forEach(d=>{
+  const more=d.querySelector('.more');
+  more.onclick=()=>{ const next=d.querySelector('.lvl:not(.show)'); if(next) next.classList.add('show'); if(!d.querySelector('.lvl:not(.show)')) more.style.display='none'; };
+});
+const bulbs=document.getElementById('bulbs'), on=[0,0,0,0];
+function drawBulbs(){ bulbs.innerHTML=[8,4,2,1].map((v,i)=>`<button class="bulb${on[i]?' on':''}" data-i="${i}"><span>${on[i]?'💡':''}</span><b>${on[i]}</b><small>${v}</small></button>`).join('')+`<div class="sum">= ${on.reduce((s,x,i)=>s+x*[8,4,2,1][i],0)}</div>`;
+  bulbs.querySelectorAll('.bulb').forEach(b=>b.onclick=()=>{ on[+b.dataset.i]^=1; drawBulbs(); }); }
+drawBulbs();
+
+/* ===================== language switch ===================== */
+function setLang(l,remember){
+  LANG=l; document.body.className=l; document.documentElement.lang=l;
+  document.getElementById('b-sv').setAttribute('aria-pressed',l==='sv'); document.getElementById('b-en').setAttribute('aria-pressed',l==='en');
+  document.getElementById('agentname').placeholder=l==='sv'?'Skriv ditt agentnamn':'Type your agent name';
+  cmdEl.setAttribute('aria-label',l==='sv'?'Kommando':'Command');
+  if(remember){ try{ localStorage.setItem(KEY,l); }catch(e){} }
+  buildFS(); if(remember){ line(m('lang'),'dim'); scrollDown(); }
+  if(document.getElementById('dip').classList.contains('show')) setDate();
+}
+document.getElementById('b-sv').onclick=()=>setLang('sv',true);
+document.getElementById('b-en').onclick=()=>setLang('en',true);
+setLang(LANG,false);
+setPrompt(); m('welcome').forEach((w,i)=>line(w,i?'dim':'ok'));
+document.getElementById('year').textContent=new Date().getFullYear();
+
+/* ===================== snow + confetti ===================== */
+const cv=document.getElementById('snow'), cx=cv.getContext('2d'); let W,H,fl=[],cf=[];
+function size(){ W=cv.width=innerWidth; H=cv.height=innerHeight; } size(); addEventListener('resize',size);
+for(let i=0;i<55;i++) fl.push({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.4,s:.3+Math.random()*.9,d:Math.random()*6});
+const CC=['#f7a72e','#2ea1db','#1877ad','#ffd27a','#8fd0f0'];
+function puff(n){ for(let i=0;i<n;i++) cf.push({x:W/2+(Math.random()-.5)*W*.6,y:H*.35,vx:(Math.random()-.5)*9,vy:-4-Math.random()*8,c:CC[i%5],w:6+Math.random()*6,a:Math.random()*6,life:200}); }
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)(function tick(){
+  cx.clearRect(0,0,W,H); cx.fillStyle='rgba(46,161,219,.3)';
+  fl.forEach(f=>{ f.y+=f.s; f.d+=.01; f.x+=Math.sin(f.d)*.4; if(f.y>H){ f.y=-5; f.x=Math.random()*W; } cx.beginPath(); cx.arc(f.x,f.y,f.r,0,7); cx.fill(); });
+  cf=cf.filter(p=>p.life-->0&&p.y<H+20);
+  cf.forEach(p=>{ p.vy+=.22; p.x+=p.vx; p.y+=p.vy; p.a+=.15; cx.save(); cx.translate(p.x,p.y); cx.rotate(p.a); cx.fillStyle=p.c; cx.fillRect(-p.w/2,-p.w/4,p.w,p.w/2); cx.restore(); });
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
