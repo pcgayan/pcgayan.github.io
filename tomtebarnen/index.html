@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Valla Agents: knäck koden utan AI – Ktronics AB</title>
+<title>Tomtebarnen: knäck koden utan AI – Ktronics AB</title>
 <meta name="description" content="Ett gratis kodknäckaruppdrag för barn 9–13 år från Ktronics AB. Läs berättelsen om natten då Nordpolens AI frös, knäck sedan tre lås i en riktig terminal och öppna Tomtens kassaskåp. Spela direkt i webbläsaren." />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="Valla Agents: knäck koden utan AI" />
+<meta property="og:title" content="Tomtebarnen: knäck koden utan AI" />
 <meta property="og:description" content="Gratis kodknäckaruppdrag för barn 9–13 år. Spela direkt i webbläsaren, inget konto behövs." />
-<meta property="og:image" content="https://ktronics.se/valla-agents/og.png" />
-<meta property="og:url" content="https://ktronics.se/valla-agents/" />
-<link rel="canonical" href="https://ktronics.se/valla-agents/" />
+<meta property="og:image" content="https://ktronics.se/tomtebarnen/og.png" />
+<meta property="og:url" content="https://ktronics.se/tomtebarnen/" />
+<link rel="canonical" href="https://ktronics.se/tomtebarnen/" />
 <link rel="icon" href="../assets/Ktronics.png" />
 <style>
   /* colours from ktronics.se (assets/theme.css): logo blue, deeper blue, logo orange, pale background */
@@ -31,8 +31,9 @@
   body.sv .en, body.en .sv { display:none !important }
 
   #snow { position:fixed; inset:0; z-index:0; pointer-events:none }
-  .brandmini { position:absolute; top:14px; left:14px; z-index:5; display:flex; align-items:center; gap:8px; font-weight:800; font-size:14px; color:var(--text); text-decoration:none }
-  .brandmini img { width:30px; height:30px; border-radius:6px }
+  .brandmini { position:absolute; top:14px; left:14px; z-index:5; display:flex; align-items:center; gap:10px; font-weight:800; font-size:16px; line-height:1.2; color:var(--text); text-decoration:none }
+  .brandmini img { width:38px; height:38px; border-radius:8px }
+  .brandmini small { display:block; color:var(--muted); font-weight:600; font-size:12.5px }
   footer { position:relative; z-index:1; text-align:center; color:var(--muted); font-size:14px; padding:0 18px 40px }
   header { padding-top:56px !important }
   .lang { position:fixed; top:16px; right:14px; z-index:5; display:flex; gap:6px }
@@ -131,7 +132,7 @@
 </head>
 <body class="sv">
 <canvas id="snow" aria-hidden="true"></canvas>
-<a class="brandmini" href="../"><img src="../assets/Ktronics.png" alt="Ktronics logo"><span class="sv">Valla Agents · Ktronics AB</span><span class="en">Valla Agents · Ktronics AB</span></a>
+<a class="brandmini" href="../"><img src="../assets/Ktronics.png" alt="Ktronics logo"><span>Ktronics AB<small class="sv">Elektronik • Energi • IT</small><small class="en">Electronics • Energy • IT</small></span></a>
 <div class="lang"><button data-l="sv">SV</button><button data-l="en">EN</button></div>
 
 <header>
@@ -139,8 +140,8 @@
   <div class="mid">
     <span class="badge sv">GRATIS · 9–13 ÅR · BÖRJA MED BERÄTTELSEN</span><span class="badge en">FREE · AGES 9–13 · START WITH THE STORY</span>
     <h1 class="sv">Natten då <span>AI:n frös</span> ❄️</h1><h1 class="en">The Night the <span>AI Froze</span> ❄️</h1>
-    <p class="sv">En hemlig berättelse från Nordpolen, bara för Valla Agents. Läs den högt tillsammans, ett kapitel i taget.</p>
-    <p class="en">A secret story from the North Pole, for Valla Agents only. Read it aloud together, one chapter at a time.</p>
+    <p class="sv">En hemlig berättelse från Nordpolen, bara för Tomtebarnen. Läs den högt tillsammans, ett kapitel i taget.</p>
+    <p class="en">A secret story from the North Pole, for The Elf Kids only. Read it aloud together, one chapter at a time.</p>
     <p class="skip"><a class="sv" href="spela/">Har ni redan läst den? Hoppa direkt till spelet →</a><a class="en" href="spela/">Read it already? Jump straight to the game →</a></p>
   </div>
   <div class="hero-kid r"><span class="bubble sv">Ingen AI? Inga problem!</span><span class="bubble en">No AI? No problem!</span><svg class="kid k2" viewBox="0 0 200 260" data-kid="2" aria-hidden="true"></svg></div>
@@ -153,7 +154,7 @@
     <div style="--c:#2ea1db"><span>🖥️</span><b class="sv">SNÖBOLL-3000</b><b class="en">SNOWBALL-3000</b><small class="sv">Nordpolens AI. Kunde svara på allt.</small><small class="en">The North Pole's AI. Knew every answer.</small></div>
     <div style="--c:#1877ad"><span>🧝</span><b>Pixel</b><small class="sv">Datortomte. Byggde låsen. Fryser lätt.</small><small class="en">The computer elf. Built the locks. Always cold.</small></div>
     <div style="--c:#f7a72e"><span>🦊</span><b class="sv">Isräven</b><b class="en">The Ice Fox</b><small class="sv">Spion. Vill stjäla koden.</small><small class="en">A spy. Wants the code.</small></div>
-    <div class="you" style="--c:#2ea1db"><svg viewBox="0 0 400 150" data-pair="faces" aria-hidden="true"></svg><b class="sv">Ni!</b><b class="en">You!</b><small class="sv">Valla Agents. Hjärnor, inte AI.</small><small class="en">Valla Agents. Brains, not AI.</small></div>
+    <div class="you" style="--c:#2ea1db"><svg viewBox="0 0 400 150" data-pair="faces" aria-hidden="true"></svg><b class="sv">Ni!</b><b class="en">You!</b><small class="sv">Tomtebarnen. Hjärnor, inte AI.</small><small class="en">The Elf Kids. Brains, not AI.</small></div>
   </div>
 
   <!-- ===== Chapter 1 ===== -->
@@ -277,8 +278,8 @@
     <div class="txt">
       <span class="tag sv">KAPITEL 4</span><span class="tag en">CHAPTER 4</span>
       <h2 class="sv">Ett radiomeddelande från en varm ö</h2><h2 class="en">A radio message from a warm island</h2>
-      <p class="sv">Men Pixel kunde inte öppna kassaskåpet själv. Han fryser så lätt att han redan hade åkt på semester till en varm ö. Därför skickade Tomten bud efter de enda som kan klara det: <b>Valla Agents</b>. Terminalen och låsen väntar redan på er.</p>
-      <p class="en">But Pixel could not open the safe himself. He gets cold so easily that he had already left for a holiday on a warm island. So Santa sent for the only ones who can do it: <b>Valla Agents</b>. The terminal and the locks are already waiting for you.</p>
+      <p class="sv">Men Pixel kunde inte öppna kassaskåpet själv. Han fryser så lätt att han redan hade åkt på semester till en varm ö. Därför skickade Tomten bud efter de enda som kan klara det: <b>Tomtebarnen</b>. Terminalen och låsen väntar redan på er.</p>
+      <p class="en">But Pixel could not open the safe himself. He gets cold so easily that he had already left for a holiday on a warm island. So Santa sent for the only ones who can do it: <b>The Elf Kids</b>. The terminal and the locks are already waiting for you.</p>
       <div class="say radio"><i>📻</i><b class="sv">Pixel, via radio</b><b class="en">Pixel, over the radio</b><span class="sv">Agenter, hör ni mig? Ingen AI kan hjälpa er nu. Ni har era hjärnor, en terminal och varandra. Precis som Alan Turing och hans team år 1940, när de knäckte hemliga koder med papper, penna och logik. Ni klarar det här!</span><span class="en">Agents, can you hear me? No AI can help you now. You have your brains, a terminal and each other. Just like Alan Turing and his team in 1940, when they cracked secret codes with paper, pencil and logic. You can do this!</span></div>
     </div>
   </section>
