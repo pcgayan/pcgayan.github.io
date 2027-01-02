@@ -12,6 +12,7 @@ This is the corporate website for Ktronics AB, an independent Swedish engineerin
 - Power electronics & systems engineering
 - Software, cloud & integration
 - Embedded & hardware development
+- 3D design & printing (fixed quote per job, no public prices, /services/3d-design-printing/)
 
 ## Website Information
 
